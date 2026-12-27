@@ -148,3 +148,4 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--ci
 .kumanda{display:flex;gap:8px}.kumanda .dugme{flex:1;padding:8px 6px}.liste-oyn{display:grid;gap:10px;padding:0 0 14px}.liste-oyn .ekran{border-radius:12px;overflow:hidden}
 @media(min-width:660px){.perde.sinema{margin-inline:0;border-radius:14px}}
 .yakala{text-align:center;display:grid;gap:4px;justify-items:center}.yakala p{margin:0}
+@media(max-height:760px){.perde.sinema .ekran{height:max(200px,46vh);aspect-ratio:auto}}
