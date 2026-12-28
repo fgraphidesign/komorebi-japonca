@@ -38,6 +38,8 @@ main{outline:0;min-height:100%}
 /* ana ekran */
 .ev{position:relative;height:calc(100svh - 58px);min-height:520px;color:#fff;background:var(--orman-koyu);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .ev video,.ev>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev>div p,.ev>div h1{text-shadow:0 1px 6px rgb(0 0 0/.65)}
+.ev video.soluk{opacity:0;transition:opacity .6s linear}
 .ev::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 28 18/.42) 0,rgb(8 28 18/0) 24%,rgb(8 28 18/.12) 42%,rgb(8 28 18/.9) 78%,#0a2418 100%)}
 .ev>div{position:relative;z-index:1;padding:0 22px 24px;display:grid;gap:14px;max-width:620px;width:100%;margin:0 auto}
 .ev header{position:absolute;z-index:1;top:0;left:0;right:0;padding:18px 22px;display:flex;justify-content:space-between;font-weight:700;font-size:16px;text-shadow:0 1px 8px rgb(0 0 0/.5)}
@@ -137,7 +139,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}legend{font-weight:70
 textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--cizgi);background:var(--zemin);padding:12px;font-size:16px}
 #duyuru{position:fixed;left:50%;transform:translateX(-50%);top:62px;pointer-events:none;background:var(--orman-koyu);color:#fff;border-radius:14px;padding:12px 18px;z-index:9;max-width:min(92vw,460px);text-align:center;font-weight:620}
 #duyuru:empty{display:none}
-@media(min-width:820px){.ev>div{margin:0;padding:0 0 48px 6vw;max-width:680px}.ev::after{background:linear-gradient(90deg,rgb(8 28 18/.88) 0,rgb(8 28 18/.55) 42%,rgb(8 28 18/0) 75%)}.ev header{padding:24px 6vw}.ev .dugme{max-width:340px}
+@media(min-width:820px){.ev>div{margin:0;padding:0 0 48px 6vw;max-width:680px}.ev::after{background:linear-gradient(90deg,rgb(8 28 18/.74) 0,rgb(8 28 18/.4) 36%,rgb(8 28 18/0) 62%)}.ev header{padding:24px 6vw}.ev .dugme{max-width:340px}
 .iki{grid-template-columns:1fr 1fr}.ayak{padding-bottom:28px}}
 @media(max-height:640px){.klip{height:26svh}.sesdugme{width:88px;height:88px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
