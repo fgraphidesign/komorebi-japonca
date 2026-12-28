@@ -87,6 +87,7 @@ Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü
 - semsiye: TuneZoro, yapay zekâ üretimi (yakınlaştırıldı, aydınlatıldı). https://pixabay.com/videos/anime-lofi-rain-umbrella-311563/
 - arkadas: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/library-book-student-reading-study-270540/
 - m-kafe: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-caf%C3%A9-friend-285176/
+- m-sakura, sakura: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/anime-style-animation-cherry-blossom-285049/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
