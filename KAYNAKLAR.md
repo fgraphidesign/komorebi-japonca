@@ -81,6 +81,7 @@ Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü
 - m-anime-gece: Silenceboyv2, yapay zekâ üretimi. https://pixabay.com/videos/anime-japanese-street-rain-night-300904/
 - m-kotatsu (kısası uyku): kuma36o, yapay zekâ üretimi. https://pixabay.com/videos/kotatsu-nap-sleeping-person-320558/
 - m-kir, tren, bisiklet-git: u_lk7g4h70qs, yapay zekâ üretimi. https://pixabay.com/videos/peaceful-ride-bicycle-countryside-394106/
+- m-ressam: h4d1pw. https://pixabay.com/videos/artist-man-kimono-calligraphy-365077/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
