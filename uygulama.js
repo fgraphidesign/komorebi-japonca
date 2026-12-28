@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=7").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=10").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -107,9 +107,9 @@ function ev(){
   }else{baslik=`<h1>${o.neden==="borc"||o.neden==="isabet"?"Bugün eskileri sağlamlaştırıyoruz":bugunYapti?"Bugünlük yeni söz tamam":"Bugün tekrar günü"}</h1>`;
     alt2=o.neden==="gunluk"?"Yarın devam edersen sözler daha iyi oturur. Hızını aldıysan durma, sıradaki derse geç.":"Yeni söz yok. Öğrendiklerini biraz daha sık soracağım.";}
   const gecer=o.tur==="tekrar"&&o.neden==="gunluk"&&!M.bitti(D,V)&&!(D.acik===o&&o.i>0);
-  const klipId=o.tur==="yeniden"?V.unite[o.u-1].klip:o.tur==="ders"?U.klip:gununKlibi();
+  const klipId=ACILIS[M.gunNo(simdi())%ACILIS.length];
   const durum=(D.acik===o&&o.i>0)?`Kaldığın yer: ${M.kalan(o)} adım kaldı`:`${esc(dersAdi(o))}. ${M.kalan(o)} adım`;
-  kok.innerHTML=`<section class="ev"><video src="klip/${klipId}.mp4" poster="klip/${klipId}.jpg" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  kok.innerHTML=`<section class="ev"><video src="klip/${klipId}.mp4" poster="klip/${klipId}.jpg"${klipId==="m-anime-gece"?' style="object-position:78% 50%"':""} muted loop playsinline aria-hidden="true" tabindex="-1"></video>
    <header><span>Komorebi Japonca</span><span>${gunSerisi()}</span></header>
    <div>${ustyazi?`<p>${ustyazi}</p>`:""}${baslik}<p class="k">${alt2}</p>${gecer?`<button class="dugme" id="gec2">${siradakiAd()}</button>`:""}<button class="dugme${gecer?" ikinci":""}" id="basla">${gecer?"Tekrar turu yap":suren?"Sürdür":bugunYapti&&o.tur!=="tekrar"?"Bir tur daha":"Başla"}</button><p class="k">${durum}</p></div></section>
    <section class="nasil">${Object.keys(D.k).length?"":`<h2>Her oturumda üç şey olur</h2><ol>
@@ -122,7 +122,7 @@ function ev(){
   if($("#gec2"))$("#gec2").onclick=()=>{acAc();yeniDers()};
   alt.hidden=false;$("#basla").onclick=()=>{acAc();if(D.acik!==kurulan){D.acik=kurulan;D.acik.i=0}kaydet();if(location.hash==="#ders")dersGoster();else location.hash="ders";};
   videolar();}
-function gununKlibi(){const a=V.unite.map(u=>u.klip);return a[M.gunNo(simdi())%Math.max(1,Math.min(D.u,30))]||a[0]}
+const ACILIS=["m-kyoto-kar","m-yagmur-sokak","m-anime-gece"]; // açılış manzaraları, her gün sıradaki
 function gunSerisi(){let n=0,g=M.gunNo(simdi());for(const k in D.gunler)if(+k>g-7&&D.gunler[k].o)n++;return n?`Son 7 günde ${n} gün`:""}
 
 /* ---------- ders akışı ---------- */
@@ -348,7 +348,7 @@ function ayarlar(){alt.hidden=false;const A=D.ayar;
   ${GOMULU?`<button class="dugme ikinci" id="tasi">Taşıma bağlantısını kopyala</button>`:window.YENI_ADRES?`<a class="dugme" id="yeni" href="${esc(window.YENI_ADRES)}">İlerlememle yeni adrese geç</a>`:""}
   <div class="sira"><button class="dugme ikinci" id="yed">Yedek kodunu kopyala</button></div><label for="kod" class="k">Yedek kodunu geri yüklemek için buraya yapıştır</label><textarea id="kod" spellcheck="false"></textarea><button class="dugme ikinci" id="yuk2">Geri yükle</button></section>
   <section><h2>Baştan başla</h2><p class="k">Bütün ilerlemeyi siler. Önce yedek kodunu al.</p><button class="dugme ikinci" id="sil">Her şeyi sıfırla</button></section>
-  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Doğa ve şehir görüntüleri Pexels, çekenler: ${esc([...new Set(kullanilanKlip().map(c=>V.klipYazar[c]).filter(Boolean))].join(", "))}. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek). Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
+  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Açılış manzaraları Pixabay: Kanenori, hakemee955, Silenceboyv2. Doğa ve şehir görüntüleri Pexels, çekenler: ${esc([...new Set(kullanilanKlip().map(c=>V.klipYazar[c]).filter(Boolean))].join(", "))}. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek). Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
   kok.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{D.ayar[b.dataset.a]=b.dataset.v;kaydet();ayarlar()});
   if($("#tasi"))$("#tasi").onclick=async()=>{const t=location.href.split("#")[0]+"#"+await tasimaKodu();try{await navigator.clipboard.writeText(t);duyur("Bağlantı kopyalandı. Öteki cihazda aç.")}catch(e){$("#kod").value=t;$("#kod").select();duyur("Bağlantı aşağıdaki kutuda, oradan kopyala.")}};
   if($("#yeni"))tasimaKodu().then(k=>{const a=$("#yeni");if(a)a.href=window.YENI_ADRES+"#"+k});
@@ -373,7 +373,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=7","ses/dizin.json?s=7"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=10","ses/dizin.json?s=10"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());

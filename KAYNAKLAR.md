@@ -75,6 +75,11 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 - Hokkaido'da kış: Akan-Mashu milli parkının karlı görüntüleri. https://www.youtube.com/watch?v=yOWfFEsh-vs
 
 ## Görüntüler
+Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü):
+- m-kyoto-kar: Kanenori. https://pixabay.com/videos/snow-snowfall-winter-night-kyoto-153086/
+- m-yagmur-sokak (kısası dukkan): hakemee955. https://pixabay.com/videos/japan-street-rain-rainfall-shop-75368/
+- m-anime-gece: Silenceboyv2, yapay zekâ üretimi. https://pixabay.com/videos/anime-japanese-street-rain-night-300904/
+
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
 - 15303067: Andromeda Stan
