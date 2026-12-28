@@ -84,6 +84,10 @@ Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü
 - m-ressam: h4d1pw. https://pixabay.com/videos/artist-man-kimono-calligraphy-365077/
 - m-lokanta, birlikte: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-couple-restaurant-367062/
 - market-kiz: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-girl-convenience-store-snack-362597/
+- m-tarla: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-350429/
+- m-balkon: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-woman-balcony-night-341876/
+- m-mutfak, mutfak: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-couple-woman-334233/
+- m-cayir, otobus: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-female-character-sitting-331293/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
