@@ -52,6 +52,7 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 - s24c: Waku Waku Japanese (WAKU WAKU JAPANESE), 6:31, うれしいです = Sevindim. https://www.youtube.com/watch?v=i2UEIUI3XRI&t=387s
 - s25: Waku Waku Japanese (WAKU WAKU JAPANESE), 5:30, 電車で = Trenle... https://www.youtube.com/watch?v=i2UEIUI3XRI&t=326s
 - s26: Beyond Goodbye (Netflix Japan), 0:27, 昨日買ったばかり = Daha dün aldım. https://www.youtube.com/watch?v=uzT-xbHVdsw&t=23s
+- s26b: Waku Waku Japanese (WAKU WAKU JAPANESE), 0:19, かさを忘れてしまいました = Şemsiyemi unuttum. https://www.youtube.com/watch?v=i2UEIUI3XRI&t=15s
 - s27: Godzilla Minus One (東宝MOVIEチャンネル), 0:03, 分かりません！ = Bilmiyorum! (Bu söz hem "anlamıyorum" hem "bilmiyorum" demektir.) https://www.youtube.com/watch?v=x7ythIm0834&t=0s
 - s27b: Waku Waku Japanese (WAKU WAKU JAPANESE), 1:49, わかりました = Anladım. https://www.youtube.com/watch?v=i2UEIUI3XRI&t=105s
 - s28: Waku Waku Japanese (WAKU WAKU JAPANESE), 1:32, 名前書いてくれませんか = Adınızı yazar mısınız? https://www.youtube.com/watch?v=i2UEIUI3XRI&t=88s
