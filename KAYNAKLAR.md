@@ -76,16 +76,12 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 
 ## Görüntüler
 Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü):
-- m-kyoto-kar: Kanenori. https://pixabay.com/videos/snow-snowfall-winter-night-kyoto-153086/
-- m-yagmur-sokak (kısası dukkan): hakemee955. https://pixabay.com/videos/japan-street-rain-rainfall-shop-75368/
-- m-anime-gece: Silenceboyv2, yapay zekâ üretimi. https://pixabay.com/videos/anime-japanese-street-rain-night-300904/
+- dukkan: hakemee955. https://pixabay.com/videos/japan-street-rain-rainfall-shop-75368/
 - m-kotatsu (kısası uyku): kuma36o, yapay zekâ üretimi. https://pixabay.com/videos/kotatsu-nap-sleeping-person-320558/
 - m-kir, tren, bisiklet-git: u_lk7g4h70qs, yapay zekâ üretimi. https://pixabay.com/videos/peaceful-ride-bicycle-countryside-394106/
-- m-ressam: h4d1pw. https://pixabay.com/videos/artist-man-kimono-calligraphy-365077/
-- m-lokanta, birlikte: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-couple-restaurant-367062/
+- birlikte: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-couple-restaurant-367062/
 - market-kiz: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-girl-convenience-store-snack-362597/
 - m-tarla: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-350429/
-- m-balkon: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-woman-balcony-night-341876/
 - m-mutfak, mutfak: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-couple-woman-334233/
 - m-cayir, otobus: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-female-character-sitting-331293/
 
