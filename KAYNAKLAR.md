@@ -19,6 +19,7 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 - s05: Bullet Train Explosion (Netflix Japan), 0:09, 大丈夫です = Sorun yok, gerek yok. https://www.youtube.com/watch?v=-gZTotUxSlk&t=3s
 - s05b: Beyond Goodbye (Netflix Japan), 0:02, すいません = Pardon. ("sumimasen"in konuşma hali) https://www.youtube.com/watch?v=t4CtA9qX09M&t=0s
 - s06: Waku Waku Japanese (WAKU WAKU JAPANESE), 1:15, これですか = Bu mu? https://www.youtube.com/watch?v=i2UEIUI3XRI&t=71s
+- s06b: Waku Waku Japanese (WAKU WAKU JAPANESE), 3:24, これもほしいな = Bunu da istiyorum. https://www.youtube.com/watch?v=EuH-btd9u80&t=200s
 - s07: Every Day a Good Day (東京テアトル公式チャンネル), 0:24, お茶習ったら？ = Çay seremonisini öğrensene. https://www.youtube.com/watch?v=ojfkRsr_xMg&t=20s
 - s07b: Bullet Train Explosion (Netflix Japan), 0:08, ほら、水 = Al, su. https://www.youtube.com/watch?v=-gZTotUxSlk&t=3s
 - s08: Waku Waku Japanese (WAKU WAKU JAPANESE), 1:28, バスはありますか = Otobüs var mı? https://www.youtube.com/watch?v=8yEZmofGxwI&t=84s
@@ -26,17 +27,21 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 - s09: Waku Waku Japanese (WAKU WAKU JAPANESE), 1:15, 人がいる = Biri var! https://www.youtube.com/watch?v=8yEZmofGxwI&t=71s
 - s09b: Your Name (東宝MOVIEチャンネル), 1:22, あなたは、誰？ = Sen kimsin? https://www.youtube.com/watch?v=k4xGqY5IDBE&t=78s
 - s10: The Makanai (Netflix Japan), 0:13, 青森から来ました = Aomori'den geldim. https://www.youtube.com/watch?v=MG1yGT-iel8&t=9s
+- s10b: Waku Waku Japanese (WAKU WAKU JAPANESE), 0:36, ここ、浅草に来ています = Buraya, Asakusa'ya geldik. https://www.youtube.com/watch?v=19wOIxB6XWM&t=32s
 - s11: Shoplifters (ギャガ公式チャンネル), 0:31, コロッケ食べる？ = Kroket yer misin? https://www.youtube.com/watch?v=JYHUIsGl0NY&t=27s
 - s11b: Midnight Diner (Şinya Şokudoo) (Netflix Japan), 1:20, 食べてみてよ = Bir tadına baksana. https://www.youtube.com/watch?v=8-oqbxhRDMI&t=76s
 - s12: Every Day a Good Day (東京テアトル公式チャンネル), 1:00, 海だー！ = Deniz! https://www.youtube.com/watch?v=ojfkRsr_xMg&t=56s
 - s12b: Every Day a Good Day (東京テアトル公式チャンネル), 1:49, きれい = Ne güzel. https://www.youtube.com/watch?v=ojfkRsr_xMg&t=105s
 - s13: Weathering with You (東宝MOVIEチャンネル), 4:28, 空の上は別の世界 = Gökyüzünün üstü başka bir dünya. https://www.youtube.com/watch?v=DdJXOvtNsCY&t=264s
+- s13b: Waku Waku Japanese (WAKU WAKU JAPANESE), 3:00, 桜の花はきれいですね = Kiraz çiçekleri güzel, değil mi? https://www.youtube.com/watch?v=19wOIxB6XWM&t=176s
 - s14: Shoplifters (ギャガ公式チャンネル), 0:37, 今日外寒いんだよな = Bugün dışarısı soğuk. https://www.youtube.com/watch?v=JYHUIsGl0NY&t=33s
+- s14b: Waku Waku Japanese (WAKU WAKU JAPANESE), 2:06, さむい、さむい = Soğuk, soğuk. https://www.youtube.com/watch?v=FJKxfYnh45o&t=122s
 - s15: First Love oyuncu röportajı (Netflix Japan), 2:03, 星が好きで = Yıldızları severim, ondan... https://www.youtube.com/watch?v=45Jnk8kp57U&t=119s
 - s15b: Your Name (東宝MOVIEチャンネル), 0:02, 星が降った日 = Yıldızların yağdığı gün. https://www.youtube.com/watch?v=k4xGqY5IDBE&t=0s
 - s16: Drive My Car (ビターズ・エンド), 0:34, 私はあの車が好きです = Ben o arabayı seviyorum. https://www.youtube.com/watch?v=Y5PZpXqp9F4&t=30s
 - s16b: First Love oyuncu röportajı (Netflix Japan), 3:49, 夏が好きです = Yazı severim. https://www.youtube.com/watch?v=45Jnk8kp57U&t=225s
 - s17: The Fish Tale (東京テアトル公式チャンネル), 0:17, なんで魚好きなの？ = Balıkları neden seviyorsun? https://www.youtube.com/watch?v=l2pAqfm4ZHc&t=13s
+- s17b: Çocuk ve Köpek (東宝MOVIEチャンネル), 1:26, 少年と犬 = Çocuk ve köpek https://www.youtube.com/watch?v=k-Mnh8y2Hko&t=82s
 - s18: The Makanai (Netflix Japan), 0:27, プリン、食べたい人！ = Puding yemek isteyen! https://www.youtube.com/watch?v=p5dr99_C0_Y&t=23s
 - s18b: The Fish Tale (東京テアトル公式チャンネル), 0:12, お魚博士になりたいです = Balık profesörü olmak istiyorum. https://www.youtube.com/watch?v=l2pAqfm4ZHc&t=8s
 - s19: Itadakimasu (Short film ITADAKIMASU (yapımın kendi kanalı)), 17:18, 一緒に食べよ = Birlikte yiyelim. https://www.youtube.com/watch?v=EtO-iZ7hesc&t=1034s
@@ -44,13 +49,16 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 - s20: Beyond Goodbye (Netflix Japan), 1:25, ちょっと待ってください = Bir dakika bekleyin lütfen. https://www.youtube.com/watch?v=t4CtA9qX09M&t=81s
 - s20b: Waku Waku Japanese (WAKU WAKU JAPANESE), 2:24, ちょっと待ってて = Biraz bekle. https://www.youtube.com/watch?v=aY-qc0KYq9E&t=140s
 - s21: Shoplifters (ギャガ公式チャンネル), 1:38, 俺たちは家族だ = Biz bir aileyiz. https://www.youtube.com/watch?v=JYHUIsGl0NY&t=94s
+- s21b: Waku Waku Japanese (WAKU WAKU JAPANESE), 3:36, 家族もいますから = Ailem de var. https://www.youtube.com/watch?v=8yEZmofGxwI&t=212s
 - s22: Waku Waku Japanese (WAKU WAKU JAPANESE), 4:17, 十三、十四 = On üç, on dört... https://www.youtube.com/watch?v=i2UEIUI3XRI&t=253s
+- s22b: Waku Waku Japanese (WAKU WAKU JAPANESE), 6:12, いち、に、ゼロ、ゼロ = Bir, iki, sıfır, sıfır. https://www.youtube.com/watch?v=4ApFPgOvBJA&t=368s
 - s23: Itadakimasu (Short film ITADAKIMASU (yapımın kendi kanalı)), 10:20, 今日何？ = Bugün ne var? https://www.youtube.com/watch?v=EtO-iZ7hesc&t=615s
 - s23b: Waku Waku Japanese (WAKU WAKU JAPANESE), 4:19, 明日もまたがんばろうね = Yarın da gayret edelim, olur mu? https://www.youtube.com/watch?v=aY-qc0KYq9E&t=255s
 - s24: The Makanai (Netflix Japan), 0:01, ばあちゃん、元気ですか = Nineciğim, iyi misin? https://www.youtube.com/watch?v=p5dr99_C0_Y&t=0s
 - s24b: Waku Waku Japanese (WAKU WAKU JAPANESE), 3:34, つかれた = Yoruldum. https://www.youtube.com/watch?v=aY-qc0KYq9E&t=210s
 - s24c: Waku Waku Japanese (WAKU WAKU JAPANESE), 6:31, うれしいです = Sevindim. https://www.youtube.com/watch?v=i2UEIUI3XRI&t=387s
 - s25: Waku Waku Japanese (WAKU WAKU JAPANESE), 5:30, 電車で = Trenle... https://www.youtube.com/watch?v=i2UEIUI3XRI&t=326s
+- s25b: Waku Waku Japanese (WAKU WAKU JAPANESE), 0:34, 東京行きの電車はない = Tokyo'ya giden tren yok! https://www.youtube.com/watch?v=8yEZmofGxwI&t=30s
 - s26: Beyond Goodbye (Netflix Japan), 0:27, 昨日買ったばかり = Daha dün aldım. https://www.youtube.com/watch?v=uzT-xbHVdsw&t=23s
 - s26b: Waku Waku Japanese (WAKU WAKU JAPANESE), 0:19, かさを忘れてしまいました = Şemsiyemi unuttum. https://www.youtube.com/watch?v=i2UEIUI3XRI&t=15s
 - s27: Godzilla Minus One (東宝MOVIEチャンネル), 0:03, 分かりません！ = Bilmiyorum! (Bu söz hem "anlamıyorum" hem "bilmiyorum" demektir.) https://www.youtube.com/watch?v=x7ythIm0834&t=0s
