@@ -79,6 +79,7 @@ Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü
 - m-kyoto-kar: Kanenori. https://pixabay.com/videos/snow-snowfall-winter-night-kyoto-153086/
 - m-yagmur-sokak (kısası dukkan): hakemee955. https://pixabay.com/videos/japan-street-rain-rainfall-shop-75368/
 - m-anime-gece: Silenceboyv2, yapay zekâ üretimi. https://pixabay.com/videos/anime-japanese-street-rain-night-300904/
+- m-kotatsu (kısası uyku): kuma36o, yapay zekâ üretimi. https://pixabay.com/videos/kotatsu-nap-sleeping-person-320558/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
