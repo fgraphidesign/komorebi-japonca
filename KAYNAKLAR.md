@@ -141,7 +141,7 @@ Pexels License. Kimlik ve çeken:
 - 8748756: cottonbro studio
 
 ## Sesler
-Bilgisayarla üretilmiştir (yapay ses). Model: Supertonic 3, BigScience Open RAIL-M. Üretim aracı: sherpa-onnx.
+Bilgisayarla üretilmiştir (yapay ses). VOICEVOX:四国めたん, VOICEVOX:青山龍星. https://voicevox.hiroshiba.jp/
 
 ## Yazı tipleri
 Klee One, Hanken Grotesk: SIL Open Font License 1.1.

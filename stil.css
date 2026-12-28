@@ -149,3 +149,6 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--ci
 @media(min-width:660px){.perde.sinema{margin-inline:0;border-radius:14px}}
 .yakala{text-align:center;display:grid;gap:4px;justify-items:center}.yakala p{margin:0}
 @media(max-height:760px){.perde.sinema .ekran{height:max(200px,46vh);aspect-ratio:auto}}
+.izs{display:grid;gap:12px}
+.yol .yeni{font:inherit;font-size:14px;font-weight:650;min-height:40px;padding:4px 12px;border-radius:12px;border:2px solid var(--cizgi);background:var(--zemin);color:inherit;cursor:pointer}
+.ev .dugme.ikinci{background:rgb(255 255 255/.94);color:#0a2418}

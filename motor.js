@@ -26,10 +26,10 @@ function yeniOlur(D,gun){var g=D.gunler[gun]||{y:0},i=isabet(D,gun);
 function bitti(D,V){return D.u>30&&D.m>=miniler(V).length;}
 
 // tekrar kartı için soru biçimi: seçenekli soru yok, hatırlamaya dayalı
-function bicim(k,c){var n=c.s||0;
+function bicim(k,c,V){var n=c.s||0,eb=V&&tur(k)==="c"&&V.cumle[k.slice(2)]&&V.cumle[k.slice(2)].eb;
   switch(tur(k)){
     case "w":return c.b<2?(n%3===2?"dinleAkil":"hece"):(n%3===0?"hece":n%3===1?"akil":"dinleAkil");
-    case "c":return c.b<2?"diz":(n%2?"dinleAnla":"diz");
+    case "c":if(eb)return ["ekSec","diz","dinleAnla"][n%3];return c.b<2?"diz":(n%2?"dinleAnla":"diz");
     case "h":case "t":return n%2?"sesHarf":"harfSes";
     case "j":return "kanji";}
 }
@@ -59,24 +59,27 @@ function eskiSahne(D,V,R){var a=[];for(var i=1;i<Math.min(D.u,30);i++)V.unite[i-
 /* tur: "" = sıradaki ders, "tekrar" = yalnız tekrar turu */
 function oturumKur(D,V,ms,istek,R){
   R=R||Math.random;var gun=gunNo(ms),neden=yeniOlur(D,gun),v=vadesi(D,gun),adim=[],o={gun:gun,ms:ms,i:0,ilk:{},hata:{},u:0,p:"",tur:"tekrar",neden:neden};
+  if(istek==="yeni"&&neden==="gunluk")neden=o.neden=""; // kişi isterse günlük sınırı geçer
   var yeniVar=!neden&&istek!=="tekrar"&&!bitti(D,V);
   // yeni ders olan oturumda daha az tekrar
   var sinir=yeniVar?10:ENFAZLA_TEKRAR+2, sec=v.slice(0,sinir);
   if(!yeniVar&&sec.length<8){ // vade yoksa en zayıf kartlar: takvimi ilerletmez
     var ek=Object.keys(D.k).filter(function(k){return sec.indexOf(k)<0;}).sort(function(x,y){return D.k[x].b-D.k[y].b||(D.k[x].z||0)-(D.k[y].z||0);}).slice(0,8-sec.length);
     o.fazla=ek;sec=sec.concat(ek);}
-  var tek=karistir(sec.slice(),R).map(function(k){return sor(k,bicim(k,D.k[k]));});
+  var tek=karistir(sec.slice(),R).map(function(k){return sor(k,bicim(k,D.k[k],V));});
   if(yeniVar&&D.u<=30){
     var U=V.unite[D.u-1];o.tur="ders";o.u=D.u;o.p=D.p;
     if(D.u===30){adim=tek.concat([{t:"onan"}]);}
     else if(D.p==="A"){
       var ilk=U.k.slice(0,3);
-      adim=[{t:"teaser",id:U.s[0]}].concat(serpistir(tek,tanitim(ilk)),[{t:"sahne",id:U.s[0],ip:1}]);
+      var once=V.bag&&V.bag[U.s[0]],son={t:"sahne",id:U.s[0],ip:1};if(once)son.ikinci=1; // önce izle, sonra öğren
+      adim=[{t:once?"izle":"teaser",id:U.s[0]}].concat(serpistir(tek,tanitim(ilk)),[son]);
     }else{
       var y=[],kal=U.k.slice(3);if(kal.length)y=y.concat(tanitim(kal));
-      if(U.ek)y.push({t:"ek",u:U.no});
+      if(U.ek)y.push({t:"ek",u:U.no});if(U.ek2)y.push({t:"ek",u:U.no,iki:1});
       var cs=U.c.map(function(x){return "c_"+x;});
       cs.forEach(function(k){y.push({t:"tanis",k:k});y.push(sor(k,"diz",{yeni:1,kolay:1}));});
+      cs.forEach(function(k){if(V.cumle[k.slice(2)].eb)y.push(sor(k,"ekSec",{yeni:1}));});
       if(U.harf.length)y=y.concat(harfTanit(U.harf.map(function(h){return "h_"+h;})));
       if(U.no===27)y.push({t:"harfnot",n:"kalin"});if(U.no===28)y.push({t:"harfnot",n:"kucuk"});if(U.no===29)y.push({t:"harfnot",n:"uzun"});
       cs.forEach(function(k){y.push(sor(k,"diz",{yeni:1,son:1}));});
@@ -86,6 +89,14 @@ function oturumKur(D,V,ms,istek,R){
     o.tur="mini";adim=serpistir(tek,harfTanit(miniler(V)[D.m]));var es=eskiSahne(D,V,R);if(es)adim.push({t:"sahne",id:es,ip:0,eski:1});
   }else{adim=tek;var e2=eskiSahne(D,V,R);if(e2)adim.push({t:"sahne",id:e2,ip:0,eski:1});}
   adim.push({t:"bitti"});o.a=adim;return o;}
+
+/* bitmiş bir dersi baştan yapmak: kartların takvimine ve ders sırasına dokunmaz, yarım oturum varsa sonra geri gelir */
+function dersYapildi(D,u){return u<30&&(u<D.u||(u===D.u&&D.p==="B"));}
+function yenidenDers(D,V,u,ms){
+  if(!dersYapildi(D,u))return null;var a=D.acik,G=bosDurum();G.u=u;
+  var o=oturumKur(G,V,ms,"");o.tur="yeniden";o.neden="";
+  if(a&&!a.bitti&&a.i>0)o.bekle=a.tur==="yeniden"?a.bekle||null:a;
+  return o;}
 
 function gunSec(D,gun,ara){ // büyük aralıklarda en boş güne kaydır
   var en=gun+ara,pay=Math.floor(ara*0.15);if(!pay)return en;var say={},k,i,s=1e9,g=en;
@@ -118,7 +129,7 @@ function oturumBitir(D,V,o,ms){
     if(o.u===27&&o.p==="B")D.not.kalin=1;}
   if(o.tur==="mini"){g.y=(g.y||0)+1;D.m++;}
   var ks=Object.keys(D.gunler).map(Number).sort(function(a,b){return a-b;});while(ks.length>400)delete D.gunler[ks.shift()];
-  D.acik=null;D.z=ms;}
+  D.acik=o.bekle||null;D.z=ms;}
 function kalan(o){var n=0;for(var i=o.i;i<o.a.length;i++)if(o.a[i].t!=="bitti")n++;return n;}
 function harfBilinir(D,h){var t={"が":"か","ぎ":"き","ぐ":"く","げ":"け","ご":"こ","ざ":"さ","じ":"し","ず":"す","ぜ":"せ","ぞ":"そ","だ":"た","ぢ":"ち","づ":"つ","で":"て","ど":"と","ば":"は","び":"ひ","ぶ":"ふ","べ":"へ","ぼ":"ほ","ぱ":"は","ぴ":"ひ","ぷ":"ふ","ぺ":"へ","ぽ":"ほ","ゃ":"や","ゅ":"ゆ","ょ":"よ","っ":"つ"};
   if(h==="ー")return !!D.not.kalin;
@@ -132,5 +143,5 @@ function birlestir(a,b){if(!a||!a.v)return b;if(!b||!b.v)return a;if((a.sifir||0
   for(k in o.not)r.not[k]=1;
   var s=function(x){return x.u*2+(x.p==="B"?1:0);};if(s(o)>s(r)){r.u=o.u;r.p=o.p;r.acik=null;}r.m=Math.max(r.m||0,o.m||0);return r;}
 
-root.MOTOR={bosDurum:bosDurum,gunNo:gunNo,vadesi:vadesi,isabet:isabet,yeniOlur:yeniOlur,oturumKur:oturumKur,cevapla:cevapla,oturumBitir:oturumBitir,kalan:kalan,harfBilinir:harfBilinir,birlestir:birlestir,miniler:miniler,bitti:bitti,karistir:karistir,MERDIVEN:MERDIVEN};
+root.MOTOR={bosDurum:bosDurum,gunNo:gunNo,vadesi:vadesi,isabet:isabet,yeniOlur:yeniOlur,oturumKur:oturumKur,yenidenDers:yenidenDers,dersYapildi:dersYapildi,cevapla:cevapla,oturumBitir:oturumBitir,kalan:kalan,harfBilinir:harfBilinir,birlestir:birlestir,miniler:miniler,bitti:bitti,karistir:karistir,MERDIVEN:MERDIVEN};
 })(typeof window!=="undefined"?window:globalThis);

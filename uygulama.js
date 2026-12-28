@@ -39,12 +39,21 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=4").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
+/* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
+const JV=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)):[];
+if(window.speechSynthesis)JV(); // liste geç dolar, baştan iste
+const sus=()=>{if(calan)try{calan.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()};
+async function konus(a,yavas,no){
+  let v=JV();for(let i=0;!v.length&&i<10;i++){await new Promise(r=>setTimeout(r,150));v=JV()}
+  if(no!==calNo)return;if(!v.length){duyur("Bu sözün sesi için sayfayı Chrome'da aç. Bu tarayıcıda Japonca ses yok.");return}
+  sus();const k=new SpeechSynthesisUtterance(V.soz[a]);k.lang="ja-JP";k.voice=v[0];k.rate=yavas?.6:.9;
+  k.onstart=()=>{window.__calinan=a+(yavas?"_y":"")};k.onerror=e=>{if(no===calNo&&!/interrupted|canceled/.test(e.error))duyur("Ses okunamadı. İnternet bağlantını kontrol edip yeniden dokun.")};window.__soz=k;speechSynthesis.speak(k);}
 async function cal(a,yavas){
-  if(!a)return;const no=++calNo;try{acAc();const y=yavas||D.ayar.hiz==="yavas";const ad=y&&SES[a+"_y"]?a+"_y":a;const b=await sesHazir(ad);if(!b||no!==calNo)return;
-    if(calan)try{calan.stop()}catch(e){}const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start();calan=s;window.__calinan=ad;}
+  if(!a)return;const no=++calNo;try{acAc();const y=yavas||D.ayar.hiz==="yavas";if(!SES[a]&&V.soz&&V.soz[a])return await konus(a,y,no);const ad=y&&SES[a+"_y"]?a+"_y":a;const b=await sesHazir(ad);if(!b||no!==calNo)return;
+    sus();const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start();calan=s;window.__calinan=ad;}
   catch(e){if(no===calNo)duyur("Ses yüklenemedi. İnternet bağlantını kontrol edip yeniden dokun.");}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cal]");if(b){e.preventDefault();e.stopPropagation();cal(b.dataset.cal,b.dataset.yavas==="1");}});
 let duyZ=0;function duyur(t){const d=$("#duyuru");d.textContent=t;clearTimeout(duyZ);duyZ=setTimeout(()=>d.textContent="",4200);}
@@ -79,29 +88,38 @@ function siradaki(){
   if(a&&a.gun===M.gunNo(ms)&&a.i<a.a.length&&!a.bitti)return a;
   if(a){D.acik=null}
   return M.oturumKur(D,V,ms,"");}
-function dersAdi(o){if(o.tur==="ders"){const u=V.unite[o.u-1];return `${o.u}. ders: ${u.ad}`}if(o.tur==="mini")return "Harf oturumu";return "Tekrar turu";}
+function dersAdi(o){if(o.tur==="ders"){const u=V.unite[o.u-1];return `${o.u}. ders: ${u.ad}`}if(o.tur==="yeniden")return `${o.u}. ders yeniden: ${V.unite[o.u-1].ad}`;if(o.tur==="mini")return "Harf oturumu";return "Tekrar turu";}
+function siradakiAd(){return D.u>30?"Yeni harflere geç":D.p==="B"?`${D.u}. dersin ikinci yarısına geç`:`${D.u}. derse geç`}
+function yeniDers(){D.acik=M.oturumKur(D,V,simdi(),"yeni");kaydet();if(location.hash==="#ders")dersGoster();else location.hash="ders"}
 function ev(){
   kurulan=siradaki();const o=kurulan,suren=!!(D.acik&&D.acik===o&&o.i>0);
   const uNo=Math.min(D.u,30),U=V.unite[uNo-1],g=D.gunler[M.gunNo(simdi())],bugunYapti=!!(g&&g.o);
   let ustyazi="",baslik="",alt2="";
-  if(o.tur==="ders"){const s=V.sahne[U.s[0]],e=V.eser[s.e];
+  const izl=o.a.find(x=>x.t==="izle");
+  if(o.tur==="yeniden"||(o.tur==="ders"&&izl)){const R=V.unite[o.u-1],e=V.eser[V.sahne[R.s[0]].e]; // sözü burada göstermez, tahmin bozulmasın
+    ustyazi=o.tur==="yeniden"?"Dersi baştan yapıyorsun":"Önce izle, sonra öğren";baslik=`<h1>${esc(R.ad)}</h1>`;
+    alt2=`${esc(e.ad)}, ${esc(e.tur)}. ${izl?"Sahneyi izle, ne olduğunu tahmin et. Sözü sonra öğreneceksin.":"Kısa bir sahneyle biter."}`;
+  }else if(o.tur==="ders"){const s=V.sahne[U.s[0]],e=V.eser[s.e];
     ustyazi=o.p==="B"?"Dersin ikinci yarısı":o.u===30?"Son ders":"Bugün filmde yakala";
     baslik=o.u===30?`<h1>Bir kısa filmde on tanıdık an</h1>`:o.p==="B"?`<h1>${esc(U.ad)}</h1>`:`<div class="cumle">${s.p.map(p=>hece(p.h,"orta",1)).join("")}</div>`;
     alt2=o.u===30?"Itadakimasu, 25 dakikalık kısa film":o.p==="B"?`Yeni ek: ${esc(U.ek.a)}. Sonunda bir sahneyi ipuçsuz dinleyeceksin.`:`${esc(e.ad)}, ${esc(e.tur)}. ${esc(s.t)}`;
   }else if(o.tur==="mini"){const h=o.a.filter(x=>x.t==="tanis").map(x=>x.k.slice(2));ustyazi="Bugünün yeni harfleri";baslik=`<h1 class="jp" lang="ja">${h.join(" ")}</h1>`;alt2="Eski sözler ve eski bir sahneyle birlikte.";
   }else{baslik=`<h1>${o.neden==="borc"||o.neden==="isabet"?"Bugün eskileri sağlamlaştırıyoruz":bugunYapti?"Bugünlük yeni söz tamam":"Bugün tekrar günü"}</h1>`;
-    alt2=o.neden==="gunluk"?"İstersen kısa bir tekrar turu yap. Yeni ders yarın açılır.":"Yeni söz yok. Öğrendiklerini biraz daha sık soracağım.";}
-  const klipId=o.tur==="ders"?U.klip:gununKlibi();
+    alt2=o.neden==="gunluk"?"Yarın devam edersen sözler daha iyi oturur. Hızını aldıysan durma, sıradaki derse geç.":"Yeni söz yok. Öğrendiklerini biraz daha sık soracağım.";}
+  const gecer=o.tur==="tekrar"&&o.neden==="gunluk"&&!M.bitti(D,V)&&!(D.acik===o&&o.i>0);
+  const klipId=o.tur==="yeniden"?V.unite[o.u-1].klip:o.tur==="ders"?U.klip:gununKlibi();
   const durum=(D.acik===o&&o.i>0)?`Kaldığın yer: ${M.kalan(o)} adım kaldı`:`${esc(dersAdi(o))}. ${M.kalan(o)} adım`;
   kok.innerHTML=`<section class="ev"><video src="klip/${klipId}.mp4" poster="klip/${klipId}.jpg" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
    <header><span>Komorebi Japonca</span><span>${gunSerisi()}</span></header>
-   <div>${ustyazi?`<p>${ustyazi}</p>`:""}${baslik}<p class="k">${alt2}</p><button class="dugme" id="basla">${suren?"Sürdür":bugunYapti&&o.tur!=="tekrar"?"Bir tur daha":"Başla"}</button><p class="k">${durum}</p></div></section>
+   <div>${ustyazi?`<p>${ustyazi}</p>`:""}${baslik}<p class="k">${alt2}</p>${gecer?`<button class="dugme" id="gec2">${siradakiAd()}</button>`:""}<button class="dugme${gecer?" ikinci":""}" id="basla">${gecer?"Tekrar turu yap":suren?"Sürdür":bugunYapti&&o.tur!=="tekrar"?"Bir tur daha":"Başla"}</button><p class="k">${durum}</p></div></section>
    <section class="nasil">${Object.keys(D.k).length?"":`<h2>Her oturumda üç şey olur</h2><ol>
    <li><span class="jp" lang="ja">聞</span><div><h3>Dinle</h3><p>İki üç yeni söz, resmiyle ve sesiyle.</p></div></li>
    <li><span class="jp" lang="ja">思</span><div><h3>Hatırla</h3><p>Aynı söz birkaç kez, aralıklarla sorulur. Unuttuğun daha sık gelir.</p></div></li>
    <li><span class="jp" lang="ja">見</span><div><h3>Filmde yakala</h3><p>Öğrendiğin sözü bir Japon filminde ya da dizisinde, söylendiği saniyede duyarsın.</p></div></li></ol>`}
-   <div><h2>Yol</h2><div class="yol" style="margin-top:12px">${V.unite.map(u=>{const b=u.no<D.u,s=u.no===D.u;return `<div class="${s?"simdi":""}"><b>${u.no}</b><span>${esc(u.ad)}</span><i>${b?"bitti":s?(D.p==="B"?"yarısı bitti":"sıradaki"):""}</i></div>`}).join("")}
+   <div><h2>Yol</h2><div class="yol" style="margin-top:12px">${V.unite.map(u=>{const b=u.no<D.u,s=u.no===D.u;return `<div class="${s?"simdi":""}"><b>${u.no}</b><span>${esc(u.ad)}</span><i>${M.dersYapildi(D,u.no)?`<button class="yeni" data-ders="${u.no}" aria-label="${u.no}. dersi baştan yap">Baştan yap</button>`:s?"sıradaki":""}</i></div>`}).join("")}
    <div class="${D.u>30?"simdi":""}"><b>+</b><span>Katakana ve 16 kanji</span><i>${D.u>30?`${D.m} / ${M.miniler(V).length}`:""}</i></div></div></div></section>`;
+  kok.querySelectorAll("[data-ders]").forEach(b=>b.onclick=()=>{const y=M.yenidenDers(D,V,+b.dataset.ders,simdi());if(!y)return;acAc();D.acik=y;kaydet();location.hash="ders"});
+  if($("#gec2"))$("#gec2").onclick=()=>{acAc();yeniDers()};
   alt.hidden=false;$("#basla").onclick=()=>{acAc();if(D.acik!==kurulan){D.acik=kurulan;D.acik.i=0}kaydet();if(location.hash==="#ders")dersGoster();else location.hash="ders";};
   videolar();}
 function gununKlibi(){const a=V.unite.map(u=>u.klip);return a[M.gunNo(simdi())%Math.max(1,Math.min(D.u,30))]||a[0]}
@@ -124,6 +142,8 @@ teaser(s,o,ic,ay){const x=V.sahne[s.id],e=V.eser[x.e];
   ic.classList.add("orta-dik");ic.innerHTML=`<div class="perde"><div class="ic"><p class="k">Bu oturumun sonunda bunu yakalayacaksın</p>${cumleHtml(x.p)}<p class="an">${esc(x.t)}</p><p class="k">${esc(e.ad)}, ${esc(e.tur)}</p><button class="dugme ince ikinci" data-cal="s_${s.id}">${SIMGE.cal} Dinle</button></div></div>`;
   devam(ay,"Hazırım");cal("s_"+s.id);},
 
+izle(s,o,ic,ay){izleEkrani(s,o,ic,ay);},
+
 tanis(s,o,ic,ay){const k=kart(s.k),t=s.k[0];
   if(t==="w"){const say=RAKAM[s.k.slice(2)];if(!k.c)ic.classList.add("orta-dik");ic.innerHTML=`${klip(k.c)}<div class="tan">${say?`<p class="rakam">${say}</p>`:""}${hece(k.h,"buyuk",1)}<p class="an">${esc(k.tr)}</p>${k.kanji?`<p class="k">Yazıda: <span class="jp" lang="ja" style="font-size:24px">${esc(k.kanji)}</span></p>`:""}
     <div class="cal"><button class="dugme ince" data-cal="${k.ses}">${SIMGE.cal} Dinle</button><button class="dugme ince ikinci" data-cal="${k.ses}" data-yavas="1">Yavaş</button></div>
@@ -134,7 +154,7 @@ tanis(s,o,ic,ay){const k=kart(s.k),t=s.k[0];
     ic.innerHTML=`<div class="tan"><p class="k">${ad}</p><span class="jp" lang="ja" style="font-size:150px;line-height:1">${esc(k.harf)}</span><p class="an">${esc(k.o)}${k.tr?` = ${esc(k.tr)}`:""}</p><p style="max-width:34ch">${esc(k.ip)}</p><button class="dugme ince" data-cal="${k.ses}">${SIMGE.cal} Dinle</button></div>`;devam(ay);}
   cal(k.ses);},
 
-ek(s,o,ic,ay){const e=V.unite[s.u-1].ek;
+ek(s,o,ic,ay){const e=V.unite[s.u-1][s.iki?"ek2":"ek"];
   ic.innerHTML=`<div class="kopru"><span class="jp" lang="ja">${esc(e.b)}</span><p>${esc(e.a)}</p></div><p>${esc(e.m)}</p><div class="iki"><div><h3>Türkçeye benzer</h3><p>${esc(e.tutar)}</p></div><div><h3>Burada dikkat</h3><p>${esc(e.tutmaz)}</p></div></div>`;devam(ay,"Anladım");},
 
 harfnot(s,o,ic,ay){const N={
@@ -154,10 +174,10 @@ onan(s,o,ic,ay){s.g=s.g||{};
 bitti(s,o,ic,ay){
   M.oturumBitir(D,V,o,simdi());kaydet();dbYaz(true);
   const ws=[...new Set(o.a.filter(x=>x.t==="tanis").map(x=>x.k))],neden=M.yeniOlur(D,M.gunNo(simdi())),son=D.u>30&&o.u===30;
-  ic.innerHTML=`${klip(V.unite[Math.max(0,Math.min(D.u,30)-1)].klip)}<h1>${son?"Otuz ders bitti":"Oturum tamam"}</h1><p>${son?"Artık filmlerde tanıdığın sözler var. Bundan sonra kısa oturumlarla katakana ve ilk kanjiler gelecek, eski sözler sorulmaya devam edecek.":ws.length?"Bugün eklenenler. Yarın yeniden sorulacaklar.":"Eskileri tazeledin."}</p>
+  ic.innerHTML=`${klip(V.unite[Math.max(0,Math.min(D.u,30)-1)].klip)}<h1>${son?"Otuz ders bitti":"Oturum tamam"}</h1><p>${son?"Artık filmlerde tanıdığın sözler var. Bundan sonra kısa oturumlarla katakana ve ilk kanjiler gelecek, eski sözler sorulmaya devam edecek.":o.tur==="yeniden"?"Dersi baştan yaptın. Bu tur tekrar takvimini değiştirmez.":ws.length?"Bugün eklenenler. Yarın yeniden sorulacaklar.":"Eskileri tazeledin."}</p>
    <div>${ws.map(k=>{const x=kart(k);return `<div class="satir"><div class="met">${x.h?hece(x.h,"",1):`<span class="jp" lang="ja" style="font-size:30px">${esc(x.harf)}</span>`}<span class="k">${esc(x.h?x.tr:x.tr?x.o+" = "+x.tr:x.o)}</span></div><button class="ses" data-cal="${x.ses}" aria-label="Dinle">${SIMGE.cal}</button></div>`}).join("")}</div>`;
-  ay.innerHTML=`<button class="dugme" id="eve">Ana sayfa</button>${neden?"":`<button class="dugme ikinci" id="bir">Bir tur daha</button>`}`;
-  $("#eve").onclick=()=>{location.hash="bugun"};if($("#bir"))$("#bir").onclick=()=>{D.acik=M.oturumKur(D,V,simdi(),"");kaydet();dersGoster()};}
+  ay.innerHTML=`<button class="dugme" id="eve">Ana sayfa</button>${neden?"":`<button class="dugme ikinci" id="bir">Bir tur daha</button>`}${neden==="gunluk"&&!D.acik&&!M.bitti(D,V)?`<button class="dugme ikinci" id="ysn">${siradakiAd()}</button>`:""}`;if($("#ysn"))$("#ysn").onclick=yeniDers;
+  $("#eve").onclick=()=>{location.hash="bugun"};if($("#bir"))$("#bir").onclick=()=>{D.acik=siradaki();kaydet();dersGoster()};}
 };
 
 const RAKAM={ichi:1,ni:2,san:3,yon:4,go:5,juu:10};
@@ -172,7 +192,7 @@ function sonuc(ok,s,o,ay,k,opt={}){
   const c=k.ps?cumleHtml(k.ps,1):k.h?hece(k.h,"orta",1):`<span class="jp" lang="ja" style="font-size:52px;line-height:1.1">${esc(k.harf)}</span>`;
   ay.className="ayak sonuc "+(ok?"dogru":"yanlis");
   const kisa=!!k.harf;
-  ay.innerHTML=`<h2>${ok?SIMGE.tamam+(s.tekrar?"Şimdi oldu":"Doğru"):"Doğrusu bu"}</h2><div class="tan" style="gap:8px">${c}<p style="font-weight:650">${esc(kisa?(k.tr?k.o+" = "+k.tr:k.o):k.tr)}</p></div>${!ok&&k.ip?`<p class="k" style="color:var(--yazi)">${esc(k.ip)}</p>`:""}${!ok&&tekrar?`<p class="k">Birazdan yeniden soracağım.</p>`:""}
+  ay.innerHTML=`<h2>${ok?SIMGE.tamam+(s.tekrar?"Şimdi oldu":"Doğru"):"Doğrusu bu"}</h2><div class="tan" style="gap:8px">${c}<p style="font-weight:650">${esc(kisa?(k.tr?k.o+" = "+k.tr:k.o):k.tr)}</p></div>${(!ok||opt.neden)&&k.ip?`<p class="k" style="color:var(--yazi)">${esc(k.ip)}</p>`:""}${!ok&&tekrar?`<p class="k">Birazdan yeniden soracağım.</p>`:""}
    <div class="sira"><button class="dugme ikinci" data-cal="${k.ses}" style="flex:0 0 92px" aria-label="Yeniden dinle">${SIMGE.cal}</button><button class="dugme" id="dv">Devam</button></div>`;
   $("#dv").onclick=ilerle;$("#dv").focus({preventScroll:true});ay.scrollIntoView({block:"end"});}
 const ipucu=(s,k)=>s.ipucu&&k.ip?`<p class="ipkutu">${esc(k.ip)}</p>`:"";
@@ -195,6 +215,13 @@ hece(s,o,ic,ay,k){ // heceleri dizerek kur
 diz(s,o,ic,ay,k){dizme(s,o,ic,ay,k,k.ps.map(p=>({y:p.h.map(x=>x[0]).join(""),a:p.h.map(x=>x[1]).join(""),ek:p.ek,g:p.g,h:p.h})),[],`<h2 style="text-align:center">${esc(k.tr)}</h2><p class="k" style="text-align:center">${s.kolay||s.ipucu?"Türkçe sırayla diz. Kutularda ipucu var.":"Türkçe sırayla diz. Ek, sözün arkasına gelir."}</p>`,s.kolay||s.ipucu);},
 akil(s,o,ic,ay,k){ic.classList.add("orta-dik");ic.innerHTML=`${klip(k.c,"kisa")}<h2 style="text-align:center">${esc(k.tr)}</h2><p class="k" style="text-align:center">Japoncasını sesli söyle, sonra bak.</p>${ipucu(s,k)}`;bak(s,o,ic,ay,k);},
 dinleAkil(s,o,ic,ay,k){ic.classList.add("orta-dik");ic.innerHTML=`<h2 style="text-align:center">Dinle. Ne demek?</h2><button class="sesdugme" data-cal="${k.ses}" aria-label="Dinle">${SIMGE.cal.replace(/26/g,"46")}</button><p class="k" style="text-align:center">Türkçesini sesli söyle, sonra bak.</p>${ipucu(s,k)}`;cal(k.ses);bak(s,o,ic,ay,k,1);},
+ekSec(s,o,ic,ay,k){ // cümledeki eki seç: Türkçedeki -de/-i alışkanlığının yanılttığı yerler
+  const eb=V.cumle[s.k.slice(2)].eb,EO={"を":"o","に":"ni","で":"de","が":"ga","の":"no","から":"kara"},kk=Object.assign({},k,{ip:eb.n});
+  ic.classList.add("orta-dik");ic.innerHTML=`<h2 style="text-align:center">${esc(k.tr)}</h2><p class="k" style="text-align:center">Boşluğa hangi ek gelir?</p><div class="cumle" style="justify-content:center">${k.ps.map((p,i)=>i===eb.i?`<div class="p ek"><span class="hece jp orta" id="bos">＿</span></div>`:`<div class="p${p.ek?" ek":""}">${hece(p.h,"orta",1)}</div>`).join("")}</div>${ipucu(s,kk)}<div class="sec harf"></div>`;
+  const div=$(".sec",ic),dogru=eb.s[0];
+  M.karistir(eb.s.slice(),Math.random).forEach(e=>{const b=document.createElement("button");b.innerHTML=`<span class="jp" lang="ja">${esc(e)}</span> <small>${EO[e]}</small>`;b.dataset.e=e;
+    b.onclick=()=>{if(cevapVerildi)return;const ok=e===dogru;kilit();b.classList.add(ok?"d":"y");div.querySelector(`[data-e="${dogru}"]`).classList.add("d");sonuc(ok,s,o,ay,kk,{neden:1})};div.append(b)});
+  bilmem(ay,s,o,kk);},
 dinleAnla(s,o,ic,ay,k){SORU.dinleAkil(s,o,ic,ay,k);},
 harfSes(s,o,ic,ay,k){ic.classList.add("orta-dik");ic.innerHTML=`<p class="k" style="text-align:center">Nasıl okunur?</p><span class="jp" lang="ja" style="font-size:130px;line-height:1;text-align:center">${esc(k.harf)}</span>${ipucu(s,k)}`;secenekler(s,o,ic,ay,k,3,x=>x.o,x=>esc(x.o),1);},
 sesHarf(s,o,ic,ay,k){ic.classList.add("orta-dik");ic.innerHTML=`<p class="k" style="text-align:center">Hangi harf? Okunuşu: <b style="color:var(--yazi);font-size:20px">${esc(k.o)}</b></p><button class="sesdugme" data-cal="${k.ses}" aria-label="Dinle">${SIMGE.cal.replace(/26/g,"46")}</button>${ipucu(s,k)}`;secenekler(s,o,ic,ay,k,3,x=>x.o,x=>`<span class="jp" lang="ja">${esc(x.harf)}</span>`,1);cal(k.ses);},
@@ -220,7 +247,7 @@ function dizme(s,o,ic,ay,k,dogru,fazla,bas,ipli){
 function oyuncuHtml(ids){return ids.map(i=>{const y=V.oyuncu[i];return `<div class="oyuncu"><p><b>${esc(y.ad)}</b>${y.j?` <span class="jp" lang="ja">${esc(y.j)}</span>`:""}</p><p class="k">${esc(y.n)}</p>${y.d.length?`<p class="k">Adında doğa var: ${y.d.map(d=>`<span class="jp" lang="ja">${esc(d[0])}</span> <em>${esc(d[1])}</em> ${esc(d[2])}`).join(", ")}.</p>`:""}</div>`}).join("")}
 function sahneEkrani(s,o,ic,ay){
   const id=s.simdi||s.id,x=V.sahne[id],e=V.eser[x.e],ac=s.ip||s.sonra||s.gorundu;
-  ic.innerHTML=`<div class="perde"><div class="ic"><p class="k">${s.eski?"Eski bir sahne, yeniden":s.ip?"Şimdi filmde yakala":"Bu dersin sözlerinden biri, ipuçsuz"}</p>
+  ic.innerHTML=`<div class="perde"><div class="ic"><p class="k">${s.eski?"Eski bir sahne, yeniden":s.ikinci?"Başta izlediğin sahne. Şimdi anlayarak izle":s.ip?"Şimdi filmde yakala":"Bu dersin sözlerinden biri, ipuçsuz"}</p>
     ${ac?`${cumleHtml(x.p)}<p class="an">${esc(x.t)}</p>`:`<h2>Hangi tanıdık sözü duyacaksın?</h2><p class="k">Önce dinle, dönünce bakarsın.</p>`}
     <p class="k">${esc(e.ad)}, ${esc(e.tur)}. ${esc(x.g)}</p>
     ${GOMULU?`<button class="dugme torii" id="oyn">Sahneyi oynat</button>`:`<a class="dugme torii" id="git" href="${yt(x.v,x.b)}">Sahneyi aç, söz <span class="saat">${dk(x.a)}</span> anında</a>`}</div></div>
@@ -234,7 +261,7 @@ function sahneEkrani(s,o,ic,ay){
   else{ay.innerHTML=`<button class="dugme ikinci" id="gec">Şimdi değil, geç</button>`;$("#gec").onclick=ilerle;}}
 function altyazi(v){return ["i2UEIUI3XRI","8yEZmofGxwI"].includes(v)?"tr":""}
 function icOynat(s,o,ic,ay,id,x){ // gömülü oynatıcı: sahne öncesinden başlar, sözden birkaç saniye sonra durur
-  if(calan)try{calan.stop()}catch(e){}
+  sus();calNo++;
   oynKapat();const p=$(".perde",ic),yazi=$(".ic",p).cloneNode(true);yazi.querySelectorAll("button,.k").forEach(e=>e.remove());yazi.className="yakala";p.classList.add("sinema");p.innerHTML=`<div class="ekran"></div>`;p.after(yazi);
   p.insertAdjacentHTML("afterend",`<div class="kumanda"><button class="dugme ince ikinci" id="ybas">Baştan</button><button class="dugme ince ikinci" id="ygeri">10 sn geri</button><button class="dugme ince ikinci" id="yyav" aria-pressed="false">Yavaş</button></div>`);
   let yav=false;
@@ -246,6 +273,24 @@ function icOynat(s,o,ic,ay,id,x){ // gömülü oynatıcı: sahne öncesinden ba�
     if(ad==="soz")sor();
     if(ad==="hata"){oynKapat();$(".kumanda",ic).remove();p.classList.remove("sinema");p.innerHTML=`<div class="ic"><p>Bu video burada açılmadı.</p><a class="dugme torii" id="git" href="${yt(x.v,x.b)}" target="_blank" rel="noopener">YouTube'da aç</a></div>`;$("#git").onclick=()=>{s.gitti=1;kaydet();sor()};sor();}
   });}
+/* ---- önce izle: söz öğretilmeden sahne oynar, anlam durumdan tahmin edilir. Puan ve takvim etkilenmez. ---- */
+function izleEkrani(s,o,ic,ay){
+  const x=V.sahne[s.id],e=V.eser[x.e],b=V.bag[s.id];
+  if(s.cvp){izleSonuc(s,ic,ay,x,b);return}
+  const sor=()=>{if($("#izs"))return;const d=document.createElement("div");d.id="izs";d.className="izs";d.innerHTML=`<h2>${esc(b.s)}</h2><div class="sec"></div>`;
+    M.karistir(b.c.slice(),Math.random).forEach(c=>{const t=document.createElement("button");t.textContent=c;t.onclick=()=>{s.cvp=c;kaydet();oynKapat();izleEkrani(s,o,ic,ay);window.scrollTo(0,0)};$(".sec",d).append(t)});
+    ay.innerHTML="";ic.append(d);d.scrollIntoView({block:"nearest"});};
+  const yazili=not=>{oynKapat();ic.innerHTML=`<div class="perde"><div class="ic"><p class="k">${not}</p><p>${esc(b.d)}</p><button class="dugme ince ikinci" data-cal="s_${s.id}">${SIMGE.cal} Sözü dinle</button></div></div>`;sor();};
+  ic.innerHTML=`<div class="perde"><div class="ic"><p class="k">Önce izle, sonra öğren</p><h2>Ne dediklerini bilmen gerekmiyor</h2><p>Yüzlere, sese ve ortama bak. Ne olduğunu tahmin et.</p><p class="k">${esc(e.ad)}, ${esc(e.tur)}</p>${GOMULU?`<button class="dugme torii" id="oyn">Sahneyi oynat</button>`:`<a class="dugme torii" id="git" href="${yt(x.v,x.b)}">Sahneyi aç</a>`}</div></div>`;
+  ay.className="ayak";ay.innerHTML=`<button class="dugme ikinci" id="vsz">Videosuz devam et</button>`;$("#vsz").onclick=()=>yazili("Sahnede olan şu");
+  if($("#git"))$("#git").onclick=()=>{s.gitti=1;kaydet();dbYaz(true);sor()};
+  if(s.gitti)sor();
+  if($("#oyn"))$("#oyn").onclick=()=>{sus();calNo++;oynKapat();const p=$(".perde",ic);p.classList.add("sinema");p.innerHTML=`<div class="ekran"></div>`;
+    p.insertAdjacentHTML("afterend",`<div class="kumanda"><button class="dugme ince ikinci" id="ybas">Baştan izle</button></div>`);$("#ybas").onclick=()=>oyn&&oyn.bastan();
+    oyn=window.OYNATICI.ac($(".ekran",ic),{v:x.v,b:x.b,a:x.a,son:x.a+4,alt:""},ad=>{if(ad==="soz")sor();if(ad==="hata")yazili("Video burada açılmadı. Sahnede olan şu")});};}
+function izleSonuc(s,ic,ay,x,b){const ok=s.cvp===b.c[0];
+  ic.innerHTML=`<div class="perde"><div class="ic"><p class="k">${ok?"Doğru tahmin":"Öyle de sanılabilir. Doğrusu:"}</p><h2>${esc(b.c[0])}</h2>${cumleHtml(x.p)}<p class="an">${esc(x.t)}</p><button class="dugme ince ikinci" data-cal="s_${s.id}">${SIMGE.cal} Dinle</button></div></div><p>${esc(b.n)}</p><p class="k">Dersin sonunda aynı sahneyi yeniden izleyeceksin.</p>`;
+  devam(ay,"Şimdi öğrenelim");cal("s_"+s.id);}
 function soruSor(s,o,ic,ay,id){
   ay.innerHTML=`<p style="text-align:center;font-weight:650">Sözü duydun mu?</p><div class="sira"><button class="dugme" id="e">Duydum</button><button class="dugme ikinci" id="h">Duymadım</button></div><button class="dugme ikinci ince" style="width:100%" id="a">Video açılmadı</button>`;
   const yaz=d=>{D.sahne[id]={e:d,z:simdi()};s.sonra=1;kaydet();dersGoster()};
@@ -288,7 +333,7 @@ function defter(){
     g=`<section><h2>Hiragana</h2><p class="k">Harfe dokun, sesini ve ipucunu gör. Yeşil olanlar yerleşti, çerçeveliler henüz gelmedi.</p><div id="hip" class="ipkutu">あ gibi bir harfe dokun.</div>${tab(V.harf,"h")}</section>
      ${D.u>30?`<section><h2>Katakana</h2><p class="k">Yabancı sözler bununla yazılır: トルコ, コロッケ.</p>${tab(V.katakana,"t")}</section><section><h2>Kanji</h2><div>${V.kanji.filter(x=>D.k["j_"+x.k]).map(x=>`<div class="satir"><span class="jp" lang="ja" style="font-size:38px">${x.k}</span><div class="met"><b>${esc(x.o)}, ${esc(x.a)}</b><span class="k">${esc(x.n)}</span></div><button class="ses" data-cal="${kanjiSes(x.k)}" aria-label="Dinle">${SIMGE.cal}</button></div>`).join("")||`<p class="k">İlk kanjiler birkaç oturum sonra gelecek.</p>`}</div></section>`:""}
      <section><h2>Okunuş nasıl yazıldı?</h2><p>Harfler Türkçedeki gibi okunur: ş, ç, c, y. <b>aa, ee, oo</b> iki vuruş sürer. <b>w</b> dudaklar yuvarlanmadan, v ile u arası söylenir. <b>r</b> tek vuruştur. <b>ts</b> iki sesi birden söyle: "tsunami". <b>des</b> ve <b>-mas</b> sonunda çok hafif bir u daha vardır, çoğu zaman duyulmaz.</p></section>`;}
-  if(sekme==="ek"){const l=V.unite.filter(u=>u.ek&&u.no<D.u);g=l.length?l.reverse().map(u=>`<section><h2><span class="jp" lang="ja">${esc(u.ek.b)}</span> ${esc(u.ek.a)}</h2><p>${esc(u.ek.m)}</p><p><b>Benzer:</b> ${esc(u.ek.tutar)}</p><p><b>Dikkat:</b> ${esc(u.ek.tutmaz)}</p></section>`).join(""):`<p>Ekler her dersin ikinci oturumunda gelir. Gördüğün ekler burada birikir.</p>`;}
+  if(sekme==="ek"){const l=V.unite.filter(u=>u.ek&&u.no<D.u).flatMap(u=>u.ek2?[{ek:u.ek},{ek:u.ek2}]:[u]);g=l.length?l.reverse().map(u=>`<section><h2><span class="jp" lang="ja">${esc(u.ek.b)}</span> ${esc(u.ek.a)}</h2><p>${esc(u.ek.m)}</p><p><b>Benzer:</b> ${esc(u.ek.tutar)}</p><p><b>Dikkat:</b> ${esc(u.ek.tutmaz)}</p></section>`).join(""):`<p>Ekler her dersin ikinci oturumunda gelir. Gördüğün ekler burada birikir.</p>`;}
   kok.innerHTML=`<div class="sayfa"><h1>Defter</h1><div class="sekme">${S.map(([a,b])=>`<button data-s="${a}" aria-pressed="${a===sekme}">${b}</button>`).join("")}</div>${g}</div>`;
   kok.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sekme=b.dataset.s;defter()});
   kok.querySelectorAll("[data-harf]").forEach(b=>b.addEventListener("click",()=>{const x=kart(b.dataset.harf);$("#hip").innerHTML=`<span class="jp" lang="ja" style="font-size:26px">${esc(x.harf)}</span> <b>${esc(x.o)}</b>. ${esc(x.ip)}`}));}
@@ -303,7 +348,7 @@ function ayarlar(){alt.hidden=false;const A=D.ayar;
   ${GOMULU?`<button class="dugme ikinci" id="tasi">Taşıma bağlantısını kopyala</button>`:window.YENI_ADRES?`<a class="dugme" id="yeni" href="${esc(window.YENI_ADRES)}">İlerlememle yeni adrese geç</a>`:""}
   <div class="sira"><button class="dugme ikinci" id="yed">Yedek kodunu kopyala</button></div><label for="kod" class="k">Yedek kodunu geri yüklemek için buraya yapıştır</label><textarea id="kod" spellcheck="false"></textarea><button class="dugme ikinci" id="yuk2">Geri yükle</button></section>
   <section><h2>Baştan başla</h2><p class="k">Bütün ilerlemeyi siler. Önce yedek kodunu al.</p><button class="dugme ikinci" id="sil">Her şeyi sıfırla</button></section>
-  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Doğa ve şehir görüntüleri Pexels, çekenler: ${esc([...new Set(kullanilanKlip().map(c=>V.klipYazar[c]).filter(Boolean))].join(", "))}. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler Supertonic ile üretildi, yapay sestir. Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
+  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Doğa ve şehir görüntüleri Pexels, çekenler: ${esc([...new Set(kullanilanKlip().map(c=>V.klipYazar[c]).filter(Boolean))].join(", "))}. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek). Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
   kok.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{D.ayar[b.dataset.a]=b.dataset.v;kaydet();ayarlar()});
   if($("#tasi"))$("#tasi").onclick=async()=>{const t=location.href.split("#")[0]+"#"+await tasimaKodu();try{await navigator.clipboard.writeText(t);duyur("Bağlantı kopyalandı. Öteki cihazda aç.")}catch(e){$("#kod").value=t;$("#kod").select();duyur("Bağlantı aşağıdaki kutuda, oradan kopyala.")}};
   if($("#yeni"))tasimaKodu().then(k=>{const a=$("#yeni");if(a)a.href=window.YENI_ADRES+"#"+k});
@@ -322,18 +367,19 @@ async function tasimaOku(h){const u=ub64(h.slice(6)),t=h[5]==="s"?await sik(u,tr
 
 /* ---------- açılış ---------- */
 function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textContent="";const h=location.hash.slice(1);
-  if(h!=="ders"&&calan){try{calan.stop()}catch(e){}}calNo++;
+  if(h!=="ders")sus();calNo++;
   if(h==="ders"&&D.acik&&!D.acik.bitti)dersGoster();else if(h==="filmler")filmler();else if(h==="defter")defter();else if(h==="ayarlar")ayarlar();else ev();
   const e=h==="ders"?"":["filmler","defter","ayarlar"].includes(h)?h:"bugun";alt.querySelectorAll("a").forEach(a=>a.getAttribute("href")==="#"+e?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json","ses/dizin.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=3","ses/dizin.json?s=3"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());
   if(location.hash.startsWith("#tasi-")){const h=location.hash.slice(1);history.replaceState(null,"","#bugun");
     try{const g=await tasimaOku(h),n=Object.keys(g.k).length;D=tamamla(M.birlestir(D,g));kaydet();setTimeout(()=>duyur(n?`İlerlemen taşındı: ${n} kart.`:"Taşınacak ilerleme yoktu."),400)}catch(e){setTimeout(()=>duyur("Taşıma bağlantısı okunamadı. Bağlantının tamamını açtığından emin ol."),400)}}
+  {const a=D.acik;if(a&&a.i===0&&a.a[0]&&a.a[0].t==="teaser"&&V.bag&&V.bag[a.a[0].id])D.acik=null} // eski açılışla kurulmuş ama başlanmamış ders
   if(location.hash==="#ders"&&!D.acik)history.replaceState(null,"","#bugun");
   window.addEventListener("hashchange",yonlendir);yonlendir();dbBaglan();}
 const hot=window.claude&&window.claude.hot;
