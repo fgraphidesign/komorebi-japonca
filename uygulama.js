@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=20").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=21").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -109,7 +109,7 @@ function ev(){
   const gecer=o.tur==="tekrar"&&o.neden==="gunluk"&&!M.bitti(D,V)&&!(D.acik===o&&o.i>0);
   const klipId=ACILIS[M.gunNo(simdi())%ACILIS.length];
   const durum=(D.acik===o&&o.i>0)?`Kaldığın yer: ${M.kalan(o)} adım kaldı`:`${esc(dersAdi(o))}. ${M.kalan(o)} adım`;
-  kok.innerHTML=`<section class="ev"><video src="klip/${klipId}.mp4" poster="klip/${klipId}.jpg"${{"m-cayir":' style="object-position:30% 50%"',"m-mutfak":' style="object-position:18% 50%"',"m-kafe":' style="object-position:90% 50%"'}[klipId]||""} muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  kok.innerHTML=`<section class="ev"><video src="klip/${klipId}.mp4" poster="klip/${klipId}.jpg"${{"m-cayir":' style="object-position:30% 50%"',"m-mutfak":' style="object-position:18% 50%"',"m-kafe":' style="object-position:90% 50%"',"m-deniz":' style="object-position:24% 50%"'}[klipId]||""} muted loop playsinline aria-hidden="true" tabindex="-1"></video>
    <header><span>Komorebi Japonca</span><span>${gunSerisi()}</span></header>
    <div>${ustyazi?`<p>${ustyazi}</p>`:""}${baslik}<p class="k">${alt2}</p>${gecer?`<button class="dugme" id="gec2">${siradakiAd()}</button>`:""}<button class="dugme${gecer?" ikinci":""}" id="basla">${gecer?"Tekrar turu yap":suren?"Sürdür":bugunYapti&&o.tur!=="tekrar"?"Bir tur daha":"Başla"}</button><p class="k">${durum}</p></div></section>
    <section class="nasil">${Object.keys(D.k).length?"":`<h2>Her oturumda üç şey olur</h2><ol>
@@ -122,7 +122,7 @@ function ev(){
   if($("#gec2"))$("#gec2").onclick=()=>{acAc();yeniDers()};
   alt.hidden=false;$("#basla").onclick=()=>{acAc();if(D.acik!==kurulan){D.acik=kurulan;D.acik.i=0}kaydet();if(location.hash==="#ders")dersGoster();else location.hash="ders";};
   videolar();}
-const ACILIS=["m-kafe","m-cayir","m-kotatsu","m-kir","m-sakura","m-mutfak","m-tarla"]; // yalnız aydınlık açılış manzaraları, her gün sıradaki
+const ACILIS=["m-mutfak","m-deniz","m-kafe","m-tarla","m-kotatsu","m-cayir","m-kir","m-sakura","m-fuji"]; // yalnız aydınlık açılış manzaraları, her gün sıradaki
 function gunSerisi(){let n=0,g=M.gunNo(simdi());for(const k in D.gunler)if(+k>g-7&&D.gunler[k].o)n++;return n?`Son 7 günde ${n} gün`:""}
 
 /* ---------- ders akışı ---------- */
@@ -373,7 +373,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=20","ses/dizin.json?s=20"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=21","ses/dizin.json?s=21"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());

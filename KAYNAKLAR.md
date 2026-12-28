@@ -78,7 +78,7 @@ Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerin
 Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü):
 - dukkan: hakemee955. https://pixabay.com/videos/japan-street-rain-rainfall-shop-75368/
 - m-kotatsu (kısası uyku): kuma36o, yapay zekâ üretimi. https://pixabay.com/videos/kotatsu-nap-sleeping-person-320558/
-- m-kir, tren, bisiklet-git: u_lk7g4h70qs, yapay zekâ üretimi. https://pixabay.com/videos/peaceful-ride-bicycle-countryside-394106/
+- m-kir, bisiklet-git: u_lk7g4h70qs, yapay zekâ üretimi. https://pixabay.com/videos/peaceful-ride-bicycle-countryside-394106/
 - birlikte: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-couple-restaurant-367062/
 - market-kiz: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-girl-convenience-store-snack-362597/
 - m-tarla: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-350429/
@@ -88,6 +88,13 @@ Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü
 - arkadas: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/library-book-student-reading-study-270540/
 - m-kafe: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-caf%C3%A9-friend-285176/
 - m-sakura, sakura: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/anime-style-animation-cherry-blossom-285049/
+- baba: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-270420/
+- sofra: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-266894/
+- yorgun: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285209/
+- calisan: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285202/
+- ders: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285255/
+- m-deniz, tren-deniz: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-266890/
+- m-fuji: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285225/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
