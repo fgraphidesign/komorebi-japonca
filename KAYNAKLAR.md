@@ -85,6 +85,8 @@ Açılış manzaraları, Pixabay Content License (kısaltıldı, küçültüldü
 - m-mutfak, mutfak: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-couple-woman-334233/
 - m-cayir, otobus: SilenceBoyV_4, yapay zekâ üretimi. https://pixabay.com/videos/anime-female-character-sitting-331293/
 - semsiye: TuneZoro, yapay zekâ üretimi (yakınlaştırıldı, aydınlatıldı). https://pixabay.com/videos/anime-lofi-rain-umbrella-311563/
+- arkadas: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/library-book-student-reading-study-270540/
+- m-kafe: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/anime-illustration-caf%C3%A9-friend-285176/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
