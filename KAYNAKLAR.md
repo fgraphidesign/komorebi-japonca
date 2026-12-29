@@ -95,6 +95,7 @@ Açılış ve kelime görüntüleri, Pixabay Content License (kısaltıldı, kü
 - acilis-fuji (orijinal dosya, değiştirilmedi): SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285225/
 - saat: Kmeel_com. https://pixabay.com/videos/analog-clock-wall-clock-clock-face-65735/
 - ugurla: SYG_Anime. https://pixabay.com/videos/anime-animation-boy-backpack-285219/
+- unuttum: Altez (kırpıldı, aydınlatıldı). https://pixabay.com/videos/anime-illustration-young-man-335654/
 - sayi-1, 2, 3, 4, 5, 10: bu uygulama için çizildi (onigiri).
 
 Pexels License. Kimlik ve çeken:
