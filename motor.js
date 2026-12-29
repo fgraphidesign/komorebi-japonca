@@ -90,11 +90,11 @@ function oturumKur(D,V,ms,istek,R){
   }else{adim=tek;var e2=eskiSahne(D,V,R);if(e2)adim.push({t:"sahne",id:e2,ip:0,eski:1});}
   adim.push({t:"bitti"});o.a=adim;return o;}
 
-/* bitmiş bir dersi baştan yapmak: kartların takvimine ve ders sırasına dokunmaz, yarım oturum varsa sonra geri gelir */
+/* istenen dersi açmak: kartların takvimine ve ders sırasına dokunmaz, yarım oturum varsa sonra geri gelir. Sırası gelmemiş ders denemedir, hiçbir şey kaydetmez */
 function dersYapildi(D,u){return u<30&&(u<D.u||(u===D.u&&D.p==="B"));}
-function yenidenDers(D,V,u,ms){
-  if(!dersYapildi(D,u))return null;var a=D.acik,G=bosDurum();G.u=u;
-  var o=oturumKur(G,V,ms,"");o.tur="yeniden";o.neden="";
+function yenidenDers(D,V,u,ms,p){
+  if(!(u>=1&&u<=30))return null;p=p==="B"&&u<30?"B":"A";var a=D.acik,G=bosDurum();G.u=u;G.p=p;
+  var o=oturumKur(G,V,ms,"");o.tur="yeniden";o.neden="";if(!(u<D.u||(u===D.u&&p==="A"&&D.p==="B")))o.deneme=1;
   if(a&&!a.bitti&&a.i>0)o.bekle=a.tur==="yeniden"?a.bekle||null:a;
   return o;}
 
@@ -114,16 +114,16 @@ function cevapla(D,o,ok,ms){
     else{c.b=Math.max(0,c.b-2);c.d=gun+1;c.y=(c.y||0)+1;c.s=(c.s||0)+1;}
     c.z=ms;
   }
-  if(s.yeni&&s.son&&(ok||(o.hata[k]||0)>=2)&&!D.k[k])D.k[k]={b:0,d:gun+1,s:0,y:o.hata[k]||0,z:ms};
+  if(!o.deneme&&s.yeni&&s.son&&(ok||(o.hata[k]||0)>=2)&&!D.k[k])D.k[k]={b:0,d:gun+1,s:0,y:o.hata[k]||0,z:ms};
   if(!ok){o.hata[k]=(o.hata[k]||0)+1;
     if(o.hata[k]<=2){var y={};for(var q in s)y[q]=s[q];y.tekrar=1;y.ipucu=1;
       var yer=Math.min(o.i+4,o.a.length-1);while(yer>o.i+1&&o.a[yer].t!=="sor"&&o.a[yer].t!=="sahne"&&o.a[yer].t!=="bitti"&&o.a[yer].t!=="onan"&&o.a[yer].t!=="tanis")yer--;
       o.a.splice(yer,0,y);yeniden=true;}
-    else if(s.yeni&&!D.k[k])D.k[k]={b:0,d:gun+1,s:0,y:o.hata[k],z:ms};
+    else if(!o.deneme&&s.yeni&&!D.k[k])D.k[k]={b:0,d:gun+1,s:0,y:o.hata[k],z:ms};
   }
   D.z=ms;return yeniden;}
 function oturumBitir(D,V,o,ms){
-  if(o.bitti)return;o.bitti=1;var g=D.gunler[o.gun]=D.gunler[o.gun]||{y:0,o:0};g.o=(g.o||0)+1;g.z=ms;
+  if(o.bitti)return;o.bitti=1;if(o.deneme){D.acik=o.bekle||null;D.z=ms;return;}var g=D.gunler[o.gun]=D.gunler[o.gun]||{y:0,o:0};g.o=(g.o||0)+1;g.z=ms;
   if(o.tur==="ders"){g.y=(g.y||0)+1;
     if(D.u===o.u&&D.p===o.p){if(o.u===30){D.u=31;D.p="A";}else if(o.p==="A")D.p="B";else{D.p="A";D.u++;}}
     if(o.u===27&&o.p==="B")D.not.kalin=1;}
