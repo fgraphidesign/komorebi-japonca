@@ -93,7 +93,6 @@ Açılış ve kelime görüntüleri, Pixabay Content License (kısaltıldı, kü
 - ders: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285255/
 - tren-deniz: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-266890/
 - acilis-fuji (orijinal dosya, değiştirilmedi): SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285225/
-- saat: Kmeel_com. https://pixabay.com/videos/analog-clock-wall-clock-clock-face-65735/
 - ugurla: SYG_Anime. https://pixabay.com/videos/anime-animation-boy-backpack-285219/
 - unuttum: Altez (kırpıldı, aydınlatıldı). https://pixabay.com/videos/anime-illustration-young-man-335654/
 - dame: yapay zekâyla üretildi (Gemini).
@@ -102,79 +101,72 @@ Açılış ve kelime görüntüleri, Pixabay Content License (kısaltıldı, kü
 - dun: yapay zekâyla üretildi (Gemini); küçük yazılar silindi, tersine oynatılıyor.
 - sayi-1, 2, 3, 4, 5, 10: bu uygulama için çizildi (onigiri).
 
-Pexels License. Kimlik ve çeken:
-- 14461065: 光曦 刘
-- 15303067: Andromeda Stan
-- 15386749: Bayram Yalçın
-- 17371342: Hyeogjin HONG
-- 17608461: Zane Holmes
-- 18413833: Timo Volz
-- 19032591: Hide
-- 19799858: Rin Gakusho
-- 20666735: Tien Nguyen
-- 20698946: Rin Gakusho
-- 26777661: Tomokazu Shiraishi
-- 28405963: Dilip Kumar Ghosh
-- 28957687: Hide
-- 28995349: Christine Cleireny
-- 30098016: Mohit Singh
-- 30124245: Dr Photographer
-- 30423319: Bobby Brown
-- 31313620: Hideyoshi isai
-- 31358757: Gaetano Travaglio
-- 31365792: Stephen Leonardi
-- 31385441: Ali Alcántara
-- 31386429: Ali Alcántara
-- 31387238: Ali Alcántara
-- 31387305: Ali Alcántara
-- 31618611: Airam Dato-on
-- 31693205: Mustafa El-Taie
-- 31784578: Rupesh Newar
-- 32157937: RABIN Bhandari
-- 34163589: Perro Cacahuate
-- 34183480: Tatsuo Nakamura
-- 34750363: Alex Ohan
-- 34753262: Havvanur Akın
-- 35204079: Arash K
-- 35450523: Physical Pixel
-- 35468486: Messiedo Xadinho
-- 35649890: Eugene Lee
-- 35803465: Messiedo Xadinho
-- 36044316: Gizem Gökce
-- 36093643: Castra Dem
-- 36221537: Chew HanYang
-- 36494873: 정규송 Nui MALAMA
-- 36673464: Gül Işık
-- 36673524: Gül Işık
-- 36673541: Gül Işık
-- 36904767: Huu Huynh
-- 37211825: Dương Thị Mỹ Trang
-- 38556433: Liuuu _61
-- 38781554: Mohammad Hedayet Sarker
-- 39338745: Phalgunn Maharishi
-- 39533079: Phalgunn Maharishi
-- 39757395: Simo Herold
-- 40047465: Airam Dato-on
-- 40047537: Airam Dato-on
-- 41127520: Misbaa eri
-- 41207267: なかむーちょ Nakamuhcho
-- 41471575: 정규송 Nui MALAMA
-- 4492700: Artem Podrez
-- 4722973: olia danilevich
-- 5377164: Peggy Anke
-- 5593402: RDNE Stock project
-- 6539953: Tima Miroshnichenko
-- 6574230: Hugh Mitton
-- 7415950: Kampus Production
-- 7986777: Tima Miroshnichenko
-- 7989394: Tima Miroshnichenko
-- 8508065: Ivan S
-- 8508071: Ivan S
-- 8508075: Ivan S
-- 8519397: Artem Podrez
-- 854739: Pixabay
-- 8645035: Bohdan Borovyk
-- 8748756: cottonbro studio
+Kelime görüntüleri, SYG_Anime (Pixabay), yapay zekâ üretimi, Pixabay Content License (kısaltıldı, küçültüldü, bazıları yakınlaştırıldı):
+- itadakimasu: https://pixabay.com/videos/id-270546/
+- oishii: https://pixabay.com/videos/id-270364/
+- hai: https://pixabay.com/videos/id-270361/
+- ohayou: https://pixabay.com/videos/id-285270/
+- arigatou: https://pixabay.com/videos/id-267785/
+- konnichiwa: https://pixabay.com/videos/id-267653/
+- tadaima: https://pixabay.com/videos/id-285195/
+- okaeri: https://pixabay.com/videos/id-270460/
+- ittekimasu: https://pixabay.com/videos/id-265687/
+- hajimemashite: https://pixabay.com/videos/id-285269/
+- watashi: https://pixabay.com/videos/id-285090/
+- yoroshiku: https://pixabay.com/videos/id-285165/
+- sumimasen: https://pixabay.com/videos/id-285068/
+- daijoubu: https://pixabay.com/videos/id-270412/
+- gomen: https://pixabay.com/videos/id-270587/
+- kore: https://pixabay.com/videos/id-267578/
+- nani: https://pixabay.com/videos/id-270547/
+- sore: https://pixabay.com/videos/id-285230/
+- mizu: https://pixabay.com/videos/id-265746/
+- ocha: https://pixabay.com/videos/id-265728/
+- kudasai: https://pixabay.com/videos/id-267656/
+- doko: https://pixabay.com/videos/id-267809/
+- arimasu: https://pixabay.com/videos/id-270598/
+- eki: https://pixabay.com/videos/id-265575/
+- hito: https://pixabay.com/videos/id-265653/
+- dare: https://pixabay.com/videos/id-267799/
+- imasu: https://pixabay.com/videos/id-270537/
+- kimasu: https://pixabay.com/videos/id-285227/
+- nihon: https://pixabay.com/videos/id-267652/
+- tabemasu: https://pixabay.com/videos/id-265566/
+- nomimasu: https://pixabay.com/videos/id-321718/
+- mimasu: https://pixabay.com/videos/id-285083/
+- yama: https://pixabay.com/videos/id-265655/
+- umi: https://pixabay.com/videos/id-267796/
+- kirei: https://pixabay.com/videos/id-285194/
+- hana: https://pixabay.com/videos/id-270464/
+- ki: https://pixabay.com/videos/id-270450/
+- sora: https://pixabay.com/videos/id-266886/
+- yuki: https://pixabay.com/videos/id-270418/
+- ame: https://pixabay.com/videos/id-265601/
+- samui: https://pixabay.com/videos/id-265735/
+- hoshi: https://pixabay.com/videos/id-270431/
+- tsuki: https://pixabay.com/videos/id-267581/
+- yoru: https://pixabay.com/videos/id-285246/
+- suki: https://pixabay.com/videos/id-270425/
+- eiga: https://pixabay.com/videos/id-265596/
+- totemo: https://pixabay.com/videos/id-265741/
+- sakana: https://pixabay.com/videos/id-270439/
+- neko: https://pixabay.com/videos/id-270425/
+- inu: https://pixabay.com/videos/id-270593/
+- tabetai: https://pixabay.com/videos/id-270605/
+- ikitai: https://pixabay.com/videos/id-267607/
+- ii: https://pixabay.com/videos/id-265611/
+- ikimashou: https://pixabay.com/videos/id-267603/
+- matte: https://pixabay.com/videos/id-265621/
+- mite: https://pixabay.com/videos/id-321719/
+- tabete: https://pixabay.com/videos/id-270545/
+- okaasan: https://pixabay.com/videos/id-270414/
+- kazoku: https://pixabay.com/videos/id-265616/
+- kyou: https://pixabay.com/videos/id-270378/
+- ashita: https://pixabay.com/videos/id-270384/
+- nanji: https://pixabay.com/videos/id-270590/
+- genki: https://pixabay.com/videos/id-321705/
+- ureshii: https://pixabay.com/videos/id-270597/
+- sayounara: https://pixabay.com/videos/id-270589/
 
 ## Sesler
 Bilgisayarla üretilmiştir (yapay ses). VOICEVOX:四国めたん, VOICEVOX:青山龍星. https://voicevox.hiroshiba.jp/

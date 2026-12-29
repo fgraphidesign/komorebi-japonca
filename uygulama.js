@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=32").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=33").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -325,7 +325,7 @@ function filmler(){
   kok.innerHTML=`<div class="sayfa"><header style="display:grid;gap:8px"><h1>Sahneler</h1><p class="k">Her satır, sözün söylendiği andan birkaç saniye önce ${GOMULU?"oynamaya başlar":"açılır"}. ${D.u<=30?"Ders ilerledikçe yeni sahneler eklenir.":""}</p></header>
   ${D.u>30?`<section class="film"><h2>On tanıdık an</h2><p class="k">Itadakimasu, kısa film</p>${V.on.map(x=>`<a class="git" data-v="EtO-iZ7hesc" data-b="${x.b}" data-a="${x.a}" href="${yt("EtO-iZ7hesc",x.b)}"><span class="saat">${dk(x.a)}</span><span class="met">${hece(x.h)}<br><span class="k">${esc(x.t)}</span></span></a>`).join("")}</section>`:""}
   ${Object.entries(g).map(([e,ids])=>`<section class="film"><h2>${esc(V.eser[e].ad)} <span class="jp" lang="ja" style="font-size:18px">${V.eser[e].j!==V.eser[e].ad?esc(V.eser[e].j):""}</span></h2><p class="k">${esc(V.eser[e].bilgi)}</p>${ids.map(id=>{const x=V.sahne[id];return `<a class="git" data-v="${x.v}" data-b="${x.b}" data-a="${x.a}" href="${yt(x.v,x.b)}"><span class="saat">${dk(x.a)}</span><span class="met">${hece(x.p.flatMap(p=>p.h))}<br><span class="k">${esc(x.t)}</span></span></a>`}).join("")}<p class="k">Kanal: ${esc(V.eser[e].kanal)}</p></section>`).join("")}
-  <section><h2>Japonya'nın doğası</h2><p class="k">Resmî tanıtım filmleri. Öğrendiğin doğa sözlerini görüntüde ara.</p><div class="ray">${V.doga.map(d=>`<a data-v="${d.v}" data-b="0" data-a="0" href="${yt(d.v,0)}"><img src="klip/${({"Fuji Dağı":"35468486","Yakuşima adası":"37211825","Hokkaido'da kış":"36221537"})[d.ad]}.jpg" alt="" loading="lazy"><b>${esc(d.ad)}</b><span class="k">${esc(d.a)}</span><span class="k">${d.k.filter(w=>acikUnite(V.unite.find(u=>u.k.includes(w)).no)).map(w=>V.kelime[w].h.map(h=>h[1]).join("")+": "+V.kelime[w].t.split(",")[0]).join(" · ")}</span></a>`).join("")}</div></section>
+  <section><h2>Japonya'nın doğası</h2><p class="k">Resmî tanıtım filmleri. Öğrendiğin doğa sözlerini görüntüde ara.</p><div class="ray">${V.doga.map(d=>`<a data-v="${d.v}" data-b="0" data-a="0" href="${yt(d.v,0)}"><img src="klip/${({"Fuji Dağı":"acilis-fuji","Yakuşima adası":"ki","Hokkaido'da kış":"yuki"})[d.ad]}.jpg" alt="" loading="lazy"><b>${esc(d.ad)}</b><span class="k">${esc(d.a)}</span><span class="k">${d.k.filter(w=>acikUnite(V.unite.find(u=>u.k.includes(w)).no)).map(w=>V.kelime[w].h.map(h=>h[1]).join("")+": "+V.kelime[w].t.split(",")[0]).join(" · ")}</span></a>`).join("")}</div></section>
   ${oy.length?`<section><h2>Tanıdığın oyuncular</h2><p class="k">Japon soyadlarının çoğu doğadan gelir.</p><div>${oyuncuHtml(oy)}</div></section>`:""}</div>`;}
 
 /* ---------- Defter ---------- */
@@ -355,14 +355,13 @@ function ayarlar(){alt.hidden=false;const A=D.ayar;
   ${GOMULU?`<button class="dugme ikinci" id="tasi">Taşıma bağlantısını kopyala</button>`:window.YENI_ADRES?`<a class="dugme" id="yeni" href="${esc(window.YENI_ADRES)}">İlerlememle yeni adrese geç</a>`:""}
   <div class="sira"><button class="dugme ikinci" id="yed">Yedek kodunu kopyala</button></div><label for="kod" class="k">Yedek kodunu geri yüklemek için buraya yapıştır</label><textarea id="kod" spellcheck="false"></textarea><button class="dugme ikinci" id="yuk2">Geri yükle</button></section>
   <section><h2>Baştan başla</h2><p class="k">Bütün ilerlemeyi siler. Önce yedek kodunu al.</p><button class="dugme ikinci" id="sil">Her şeyi sıfırla</button></section>
-  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Açılış manzarası ve bazı kelime görüntüleri Pixabay: hakemee955, kuma36o, u_lk7g4h70qs, SilenceBoyV_4, TuneZoro, SYG_Anime, Kmeel_com, Altez. Doğa ve şehir görüntüleri Pexels, çekenler: ${esc([...new Set(kullanilanKlip().map(c=>V.klipYazar[c]).filter(Boolean))].join(", "))}. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek). Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
+  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Açılış manzarası ve kelime görüntüleri Pixabay: hakemee955, kuma36o, u_lk7g4h70qs, SilenceBoyV_4, TuneZoro, SYG_Anime, Altez. Birkaç görüntü bu uygulama için yapıldı. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek). Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
   kok.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{D.ayar[b.dataset.a]=b.dataset.v;kaydet();ayarlar()});
   if($("#tasi"))$("#tasi").onclick=async()=>{const t=location.href.split("#")[0]+"#"+await tasimaKodu();try{await navigator.clipboard.writeText(t);duyur("Bağlantı kopyalandı. Öteki cihazda aç.")}catch(e){$("#kod").value=t;$("#kod").select();duyur("Bağlantı aşağıdaki kutuda, oradan kopyala.")}};
   if($("#yeni"))tasimaKodu().then(k=>{const a=$("#yeni");if(a)a.href=window.YENI_ADRES+"#"+k});
   $("#yed").onclick=async()=>{const t=JSON.stringify(D);$("#kod").value=t;try{await navigator.clipboard.writeText(t);duyur("Yedek kodu kopyalandı.")}catch(e){$("#kod").select();duyur("Kod aşağıdaki kutuda. Oradan kopyalayabilirsin.")}};
   $("#yuk2").onclick=()=>{try{const y=JSON.parse($("#kod").value);if(!y||y.v!==1||!y.k)throw 0;D=tamamla(y);D.z=simdi();kaydet();dbYaz(true);location.hash="bugun";setTimeout(()=>duyur("Yedek yüklendi."),80)}catch(e){duyur("Bu kod okunamadı. Tamamını yapıştırdığından emin ol.")}};
   let emin=0;$("#sil").onclick=e=>{if(!emin){emin=1;e.target.textContent="Emin misin? Silmek için yeniden dokun";return}const a=D.ayar;D=tamamla(M.bosDurum());D.ayar=a;D.sifir=simdi();kaydet();dbYaz(true);location.hash="bugun"};}
-function kullanilanKlip(){return [...new Set([...Object.values(V.kelime).map(w=>w.c),...V.unite.map(u=>u.klip),"35468486","37211825","36221537"].filter(Boolean))]}
 
 /* ---------- ilerleme taşıma ---------- */
 // İlerleme bağlantının # kısmına yazılır; bu kısım hiçbir sunucuya gitmez.
@@ -380,7 +379,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=32","ses/dizin.json?s=32"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=33","ses/dizin.json?s=33"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());
