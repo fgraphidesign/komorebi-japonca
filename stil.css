@@ -158,3 +158,4 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--ci
 .ev .dugme.ikinci{background:rgb(255 255 255/.94);color:#0a2418}
 .yol i{white-space:nowrap}.yol small{color:var(--torii-yazi);font-weight:650}.ust .gec{width:auto;padding:0 10px;font:inherit;font-size:15px;font-weight:650;color:inherit}
 #ysn small{display:block;font-size:13px;font-weight:500;opacity:.85}
+.anlar{display:grid;gap:12px}.anlar button{border:3px solid transparent;border-radius:20px;padding:0;background:var(--kat);color:inherit;font:inherit;font-weight:650;overflow:hidden;cursor:pointer;opacity:1}.anlar button.d{border-color:var(--orman)}.anlar button.y{border-color:var(--torii)}.anlar .klip{pointer-events:none;border-radius:16px}.anlar button>span:last-child{display:block;padding:8px 12px}.anlar button>span:last-child:empty{display:none}
