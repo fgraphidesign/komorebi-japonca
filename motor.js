@@ -59,7 +59,7 @@ function eskiSahne(D,V,R){var a=[];for(var i=1;i<Math.min(D.u,30);i++)V.unite[i-
 /* tur: "" = sıradaki ders, "tekrar" = yalnız tekrar turu */
 function oturumKur(D,V,ms,istek,R){
   R=R||Math.random;var gun=gunNo(ms),neden=yeniOlur(D,gun),v=vadesi(D,gun),adim=[],o={gun:gun,ms:ms,i:0,ilk:{},hata:{},u:0,p:"",tur:"tekrar",neden:neden};
-  if(istek==="yeni"&&neden==="gunluk")neden=o.neden=""; // kişi isterse günlük sınırı geçer
+  if(istek==="yeni")neden=o.neden=""; // kişi isterse sınırı geçer
   var yeniVar=!neden&&istek!=="tekrar"&&!bitti(D,V);
   // yeni ders olan oturumda daha az tekrar
   var sinir=yeniVar?10:ENFAZLA_TEKRAR+2, sec=v.slice(0,sinir);

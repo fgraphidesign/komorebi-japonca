@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=30").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=31").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -174,11 +174,16 @@ onan(s,o,ic,ay){s.g=s.g||{};
 
 bitti(s,o,ic,ay){
   M.oturumBitir(D,V,o,simdi());kaydet();dbYaz(true);
-  const ws=[...new Set(o.a.filter(x=>x.t==="tanis").map(x=>x.k))],neden=M.yeniOlur(D,M.gunNo(simdi())),son=D.u>30&&o.u===30&&o.tur!=="yeniden";
+  const ws=[...new Set(o.a.filter(x=>x.t==="tanis").map(x=>x.k))],son=D.u>30&&o.u===30&&o.tur!=="yeniden";
   ic.innerHTML=`${klip(V.unite[Math.max(0,Math.min(o.tur==="yeniden"?o.u:D.u,30)-1)].klip)}<h1>${son?"Otuz ders bitti":"Oturum tamam"}</h1><p>${son?"Artık filmlerde tanıdığın sözler var. Bundan sonra kısa oturumlarla katakana ve ilk kanjiler gelecek, eski sözler sorulmaya devam edecek.":o.deneme?"Bu bir denemeydi. İlerlemen değişmedi.":o.tur==="yeniden"?"Dersi baştan yaptın. Bu tur tekrar takvimini değiştirmez.":ws.length?"Bugün eklenenler. Yarın yeniden sorulacaklar.":"Eskileri tazeledin."}</p>
    <div>${ws.map(k=>{const x=kart(k);return `<div class="satir"><div class="met">${x.h?hece(x.h,"",1):`<span class="jp" lang="ja" style="font-size:30px">${esc(x.harf)}</span>`}<span class="k">${esc(x.h?x.tr:x.tr?x.o+" = "+x.tr:x.o)}</span></div><button class="ses" data-cal="${x.ses}" aria-label="Dinle">${SIMGE.cal}</button></div>`}).join("")}</div>`;
-  ay.innerHTML=`<button class="dugme" id="eve">Ana sayfa</button>${neden?"":`<button class="dugme ikinci" id="bir">Bir tur daha</button>`}${neden==="gunluk"&&!D.acik&&!M.bitti(D,V)?`<button class="dugme ikinci" id="ysn">${siradakiAd()}</button>`:""}`;if($("#ysn"))$("#ysn").onclick=yeniDers;
-  $("#eve").onclick=()=>{location.hash="bugun"};if($("#bir"))$("#bir").onclick=()=>{D.acik=siradaki();kaydet();dersGoster()};}
+  // sıradaki: listeden açılan derste listedeki bir sonraki yarı, kendi dersindeyse gerçek sıra
+  const yn=o.tur==="yeniden",su=o.p==="A"&&o.u<30?o.u:o.u+1,sp=o.p==="A"&&o.u<30?"B":"A",var2=yn?su<=30:!M.bitti(D,V);
+  const gu=yn?su:D.u,gp=yn?sp:D.p,ad=gu>30?"yeni harfler":gu===30?"30. ders":`${gu}. ders, ${gp==="B"?2:1}. yarı`;
+  ay.innerHTML=`${var2?`<button class="dugme" id="ysn">Sonraki ders<small>${ad}</small></button>`:""}<div class="sira"><button class="dugme${var2?" ikinci":""}" id="eve">Ana sayfa</button><button class="dugme ikinci" id="bir">${yn?"Baştan yap":"Tekrar turu"}</button></div>`;
+  const ac=(u,p)=>{acAc();D.acik=M.yenidenDers(D,V,u,simdi(),p);kaydet();dersGoster()};
+  if(var2)$("#ysn").onclick=()=>{if(yn&&(o.deneme||su!==D.u||sp!==D.p))ac(su,sp);else{acAc();yeniDers()}};
+  $("#eve").onclick=()=>{location.hash="bugun"};$("#bir").onclick=()=>{if(yn)ac(o.u,o.p);else{acAc();D.acik=M.oturumKur(D,V,simdi(),"tekrar");kaydet();dersGoster()}};}
 };
 
 const RAKAM={ichi:1,ni:2,san:3,yon:4,go:5,juu:10};
@@ -374,7 +379,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=30","ses/dizin.json?s=30"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=31","ses/dizin.json?s=31"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());
