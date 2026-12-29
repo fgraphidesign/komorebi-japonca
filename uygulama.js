@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=31").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=32").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -107,10 +107,11 @@ function ev(){
   }else{baslik=`<h1>${o.neden==="borc"||o.neden==="isabet"?"Bugün eskileri sağlamlaştırıyoruz":bugunYapti?"Bugünlük yeni söz tamam":"Bugün tekrar günü"}</h1>`;
     alt2=o.neden==="gunluk"?"Yarın devam edersen sözler daha iyi oturur. Hızını aldıysan durma, sıradaki derse geç.":"Yeni söz yok. Öğrendiklerini biraz daha sık soracağım.";}
   const gecer=o.tur==="tekrar"&&o.neden==="gunluk"&&!M.bitti(D,V)&&!(D.acik===o&&o.i>0);
-  const durum=(D.acik===o&&o.i>0)?`Kaldığın yer: ${M.kalan(o)} adım kaldı`:`${esc(dersAdi(o))}. ${M.kalan(o)} adım`;
+  const kac=`${M.kalan(o)} adım${D.acik===o&&o.i>0?" kaldı":""}`;
+  if(o.tur==="ders"||o.tur==="yeniden")baslik=`<h1>${esc(dersAdi(o)).replace(/([^?!])$/,"$1.")} ${kac}</h1>`;else alt2+=` ${kac[0].toUpperCase()+kac.slice(1)}.`;
   kok.innerHTML=`<section class="ev"><img src="klip/acilis-fuji.jpg" alt=""><video src="klip/acilis-fuji-${innerWidth<820?"orta":"4k"}.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
    <header><span>Komorebi Japonca</span><span>${gunSerisi()}</span></header>
-   <div>${ustyazi?`<p>${ustyazi}</p>`:""}${baslik}<p class="k">${alt2}</p>${gecer?`<button class="dugme" id="gec2">${siradakiAd()}</button>`:""}<button class="dugme${gecer?" ikinci":""}" id="basla">${gecer?"Tekrar turu yap":suren?"Sürdür":bugunYapti&&o.tur!=="tekrar"?"Bir tur daha":"Başla"}</button><p class="k">${durum}</p></div></section>
+   <div>${ustyazi?`<p>${ustyazi}</p>`:""}${baslik}<p class="k">${alt2}</p>${gecer?`<button class="dugme" id="gec2">${siradakiAd()}</button>`:""}<button class="dugme${gecer?" ikinci":""}" id="basla">${gecer?"Tekrar turu yap":suren?"Sürdür":bugunYapti&&o.tur!=="tekrar"?"Bir tur daha":"Başla"}</button></div></section>
    <section class="nasil">${Object.keys(D.k).length?"":`<h2>Her oturumda üç şey olur</h2><ol>
    <li><span class="jp" lang="ja">聞</span><div><h3>Dinle</h3><p>İki üç yeni söz, resmiyle ve sesiyle.</p></div></li>
    <li><span class="jp" lang="ja">思</span><div><h3>Hatırla</h3><p>Aynı söz birkaç kez, aralıklarla sorulur. Unuttuğun daha sık gelir.</p></div></li>
@@ -379,7 +380,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=31","ses/dizin.json?s=31"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=32","ses/dizin.json?s=32"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());
