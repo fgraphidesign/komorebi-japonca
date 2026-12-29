@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=34").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=35").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -176,7 +176,7 @@ onan(s,o,ic,ay){
 bitti(s,o,ic,ay){
   M.oturumBitir(D,V,o,simdi());kaydet();dbYaz(true);
   const ws=[...new Set(o.a.filter(x=>x.t==="tanis").map(x=>x.k))],son=D.u>30&&o.u===30&&o.tur!=="yeniden";
-  ic.innerHTML=`${klip(V.unite[Math.max(0,Math.min(o.tur==="yeniden"?o.u:D.u,30)-1)].klip)}<h1>${son?"Otuz ders bitti":"Oturum tamam"}</h1><p>${son?"Artık filmlerde tanıdığın sözler var. Bundan sonra kısa oturumlarla katakana ve ilk kanjiler gelecek, eski sözler sorulmaya devam edecek.":o.deneme?"Bu bir denemeydi. İlerlemen değişmedi.":o.tur==="yeniden"?"Dersi baştan yaptın. Bu tur tekrar takvimini değiştirmez.":ws.length?"Bugün eklenenler. Yarın yeniden sorulacaklar.":"Eskileri tazeledin."}</p>
+  ic.innerHTML=`${klip(V.unite[Math.max(0,Math.min(o.tur==="yeniden"?o.u:D.u,30)-1)].klip)}<h1>${son?"Otuz ders bitti":"Oturum tamam"}</h1><p>${son?"Artık Japonca duyduğunda tanıdığın sözler var. Bundan sonra kısa oturumlarla katakana ve ilk kanjiler gelecek, eski sözler sorulmaya devam edecek.":o.deneme?"Bu bir denemeydi. İlerlemen değişmedi.":o.tur==="yeniden"?"Dersi baştan yaptın. Bu tur tekrar takvimini değiştirmez.":ws.length?"Bugün eklenenler. Yarın yeniden sorulacaklar.":"Eskileri tazeledin."}</p>
    <div>${ws.map(k=>{const x=kart(k);return `<div class="satir"><div class="met">${x.h?hece(x.h,"",1):`<span class="jp" lang="ja" style="font-size:30px">${esc(x.harf)}</span>`}<span class="k">${esc(x.h?x.tr:x.tr?x.o+" = "+x.tr:x.o)}</span></div><button class="ses" data-cal="${x.ses}" aria-label="Dinle">${SIMGE.cal}</button></div>`}).join("")}</div>`;
   // sıradaki: listeden açılan derste listedeki bir sonraki yarı, kendi dersindeyse gerçek sıra
   const yn=o.tur==="yeniden",su=o.p==="A"&&o.u<30?o.u:o.u+1,sp=o.p==="A"&&o.u<30?"B":"A",var2=yn?su<=30:!M.bitti(D,V);
@@ -250,9 +250,7 @@ function dizme(s,o,ic,ay,k,dogru,fazla,bas,ipli){
   function bitir(){const ok=secim.every((x,i)=>x.y===dogru[i].y);kilit();sonuc(ok,s,o,ay,k)}
   ciz();bilmem(ay,s,o,k);}
 
-/* ---- film sahnesi ---- */
-function oyuncuHtml(ids){return ids.map(i=>{const y=V.oyuncu[i];return `<div class="oyuncu"><p><b>${esc(y.ad)}</b>${y.j?` <span class="jp" lang="ja">${esc(y.j)}</span>`:""}</p><p class="k">${esc(y.n)}</p>${y.d.length?`<p class="k">Adında doğa var: ${y.d.map(d=>`<span class="jp" lang="ja">${esc(d[0])}</span> <em>${esc(d[1])}</em> ${esc(d[2])}`).join(", ")}.</p>`:""}</div>`}).join("")}
-/* ders içi sahneler uygulamanın kendi anime klipleriyle, YouTube yalnız Sahneler bölümünde */
+/* ders içi sahneler uygulamanın kendi anime klipleriyle, YouTube yalnız Japonya bölümünde */
 const SONK=["","oishii","arigatou","okaeri","yoroshiku","gomen","sore","ocha","mizu","eki","nihon","tabemasu","yama","hana","yuki","hoshi","eiga","neko","tabetai","eiga","tabete","otousan","go","ashita","tsukareta","densha","kasa","watashi","eki","doko"];
 const uBul=id=>V.unite.find(q=>q.no<30&&q.s.includes(id))||V.unite[0];
 const sesBtn=k=>`<div class="cal"><button class="dugme ince" data-cal="${k.ses}">${SIMGE.cal} Dinle</button><button class="dugme ince ikinci" data-cal="${k.ses}" data-yavas="1">Yavaş</button></div>`;
@@ -294,17 +292,37 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-v]");if(!
   d.onclick=q=>{const y=q.target.closest("[data-y]");if(!y)return;if(y.dataset.y==="kap"){oynKapat();d.remove()}else if(oyn)y.dataset.y==="bas"?oyn.bastan():oyn.geri(10)};
   oyn=window.OYNATICI.ac($(".ekran",d),{v,b,a:an,son:0,alt:altyazi(v)},ad=>{if(ad==="hata"){oynKapat();d.innerHTML=`<p>Bu video burada açılmadı. <a href="${yt(v,b)}" target="_blank" rel="noopener">YouTube'da aç</a></p>`}});
   d.scrollIntoView({block:"nearest"});});
-/* ---------- Sahneler ---------- */
+/* ---------- Japonya: gezi ve kültür videoları, hepsi resmî kanallardan. YouTube yalnız burada ---------- */
 const acikUnite=no=>no<D.u||(no===D.u&&D.p==="B");
+// [video, ad, açıklama, kanal, dersteki sözler, 1 = yalnız YouTube'da açılır]
+const JAPONYA=[
+["Doğa",[
+["vrqgjdwwxAY","Fuji Dağı","Fujinomiya yolundan zirveye.","Fujinomiya Belediyesi","yama sora"],
+["m35BefMKwH8","Yakuşima adası","Yosunlu orman, dağ ve deniz.","Japonya Çevre Bakanlığı","yama umi ki"],
+["yOWfFEsh-vs","Hokkaido'da kış","Akan-Mashu milli parkı kar altında.","Hokkaido Love!","yuki samui"],
+["i0xcqbCZtV8","Ise-Shima kıyıları","Milli parkın doğası.","Ise-Shima Milli Parkı","umi yama"],
+["0r2ifF1T0Vg","Tokyo'nun doğası","Tokyo'nun ormanları ve denizi.","Tokyo Tokyo","umi ki"]]],
+["Kültür ve şehir",[
+["FLsncmk6YNQ","Kyoto","Kyoto'nun tanıtım filmi.","Kyoto Turizm Derneği","kirei"],
+["VSzFaspeLc8","Mabetler ve tapınaklar","Gezerken bilinecekler.","Visit Japan",""],
+["pptiePyKHjc","Ryokan","Geleneksel Japon hanı.","Visit Japan",""],
+["7frHrNykIRc","Tapınakta bir gece","Tapınakta konaklama, shukubo.","Visit Japan","yoru"],
+["mUWnxIJe2vI","Tokyo sofrası","Tokyo'da kültür ve yemek.","Tokyo Tokyo","oishii"],
+["0YO8r8tRyfg","Tokyo geceleri","Neon ışıkları altında Tokyo.","Tokyo Tokyo","yoru"],
+["2i0YPt09LH4","Ise-Shima gelenekleri","Bölgede yaşayan gelenekler.","Ise-Shima Milli Parkı",""]]],
+["Geziler ve belgeseller",[
+["JFejatVnEio","Izumo gezisi","Marie Kondo, Izumo'yu geziyor.","Visit Japan",""],
+["nuybtS2WRps","Mie gezisi","Marie Kondo, Mie'yi geziyor.","Visit Japan",""],
+["4Yw3VDsTquw","Hokkaido","Japonya'nın kuzey adası.","Visit Japan","yuki"],
+["bRimtN3sfzU","Tohoku","Ana adanın kuzeydoğusu.","Visit Japan",""],
+["Rt-ZD3mPzN8","Kyushu","Japonya'nın güneybatı adası.","Visit Japan",""],
+["zxJBjXdNvvA","Trenle karlı Hokkaido","Uzun belgesel, İngilizce, 44 dakika.","NHK WORLD-JAPAN","densha yuki",1],
+["KbI1USuCUsI","Trenle Akita ve Aomori","Uzun belgesel, İngilizce, 44 dakika.","NHK WORLD-JAPAN","densha",1]]]];
 function filmler(){
-  alt.hidden=false;const gor=[],say={};V.unite.forEach(u=>{if(acikUnite(u.no)||(u.no===1))u.s.forEach(id=>{if(!gor.includes(id)&&id!=="s30")gor.push(id)})});
-  const g={};gor.forEach(id=>{const e=V.sahne[id].e;(g[e]=g[e]||[]).push(id)});
-  const oy=[...new Set(gor.flatMap(id=>V.sahne[id].oy))];
-  kok.innerHTML=`<div class="sayfa"><header style="display:grid;gap:8px"><h1>Sahneler</h1><p class="k">Her satır, sözün söylendiği andan birkaç saniye önce ${GOMULU?"oynamaya başlar":"açılır"}. ${D.u<=30?"Ders ilerledikçe yeni sahneler eklenir.":""}</p></header>
-  ${D.u>30?`<section class="film"><h2>On tanıdık an</h2><p class="k">Itadakimasu, kısa film</p>${V.on.map(x=>`<a class="git" data-v="EtO-iZ7hesc" data-b="${x.b}" data-a="${x.a}" href="${yt("EtO-iZ7hesc",x.b)}"><span class="saat">${dk(x.a)}</span><span class="met">${hece(x.h)}<br><span class="k">${esc(x.t)}</span></span></a>`).join("")}</section>`:""}
-  ${Object.entries(g).map(([e,ids])=>`<section class="film"><h2>${esc(V.eser[e].ad)} <span class="jp" lang="ja" style="font-size:18px">${V.eser[e].j!==V.eser[e].ad?esc(V.eser[e].j):""}</span></h2><p class="k">${esc(V.eser[e].bilgi)}</p>${ids.map(id=>{const x=V.sahne[id];return `<a class="git" data-v="${x.v}" data-b="${x.b}" data-a="${x.a}" href="${yt(x.v,x.b)}"><span class="saat">${dk(x.a)}</span><span class="met">${hece(x.p.flatMap(p=>p.h))}<br><span class="k">${esc(x.t)}</span></span></a>`}).join("")}<p class="k">Kanal: ${esc(V.eser[e].kanal)}</p></section>`).join("")}
-  <section><h2>Japonya'nın doğası</h2><p class="k">Resmî tanıtım filmleri. Öğrendiğin doğa sözlerini görüntüde ara.</p><div class="ray">${V.doga.map(d=>`<a data-v="${d.v}" data-b="0" data-a="0" href="${yt(d.v,0)}"><img src="klip/${({"Fuji Dağı":"acilis-fuji","Yakuşima adası":"ki","Hokkaido'da kış":"yuki"})[d.ad]}.jpg" alt="" loading="lazy"><b>${esc(d.ad)}</b><span class="k">${esc(d.a)}</span><span class="k">${d.k.filter(w=>acikUnite(V.unite.find(u=>u.k.includes(w)).no)).map(w=>V.kelime[w].h.map(h=>h[1]).join("")+": "+V.kelime[w].t.split(",")[0]).join(" · ")}</span></a>`).join("")}</div></section>
-  ${oy.length?`<section><h2>Tanıdığın oyuncular</h2><p class="k">Japon soyadlarının çoğu doğadan gelir.</p><div>${oyuncuHtml(oy)}</div></section>`:""}</div>`;}
+  alt.hidden=false;
+  const sozler=k=>k.split(" ").filter(w=>w&&acikUnite(V.unite.find(u=>u.k.includes(w)).no)).map(w=>V.kelime[w].h.map(h=>h[1]).join("")+": "+V.kelime[w].t.split(",")[0]).join(" · ");
+  kok.innerHTML=`<div class="sayfa"><header style="display:grid;gap:8px"><h1>Japonya</h1><p class="k">Doğası, kültürü ve şehirleri. Dersten sonra keyfine bak, öğrendiğin sözleri görüntüde ara.</p></header>
+  ${JAPONYA.map(([b,l])=>`<section><h2>${esc(b)}</h2><div class="ray">${l.map(([v,ad,a,kn,k,dis])=>`<a ${dis?`target="_blank" rel="noopener"`:`data-v="${v}" data-b="0" data-a="0"`} href="${yt(v,0)}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><b>${esc(ad)}</b><span class="k">${esc(a)}</span><span class="k">${esc(kn)}${dis?". YouTube'da açılır":""}</span>${sozler(k)?`<span class="k">${esc(sozler(k))}</span>`:""}</a>`).join("")}</div></section>`).join("")}</div>`;}
 
 /* ---------- Defter ---------- */
 let sekme="kelime";
@@ -333,7 +351,7 @@ function ayarlar(){alt.hidden=false;const A=D.ayar;
   ${GOMULU?`<button class="dugme ikinci" id="tasi">Taşıma bağlantısını kopyala</button>`:window.YENI_ADRES?`<a class="dugme" id="yeni" href="${esc(window.YENI_ADRES)}">İlerlememle yeni adrese geç</a>`:""}
   <div class="sira"><button class="dugme ikinci" id="yed">Yedek kodunu kopyala</button></div><label for="kod" class="k">Yedek kodunu geri yüklemek için buraya yapıştır</label><textarea id="kod" spellcheck="false"></textarea><button class="dugme ikinci" id="yuk2">Geri yükle</button></section>
   <section><h2>Baştan başla</h2><p class="k">Bütün ilerlemeyi siler. Önce yedek kodunu al.</p><button class="dugme ikinci" id="sil">Her şeyi sıfırla</button></section>
-  <section><h2>Kaynaklar</h2><p class="k">Film ve dizi sahneleri yapımcıların ya da yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Açılış manzarası ve kelime görüntüleri Pixabay: hakemee955, kuma36o, u_lk7g4h70qs, SilenceBoyV_4, TuneZoro, SYG_Anime, Altez. Birkaç görüntü bu uygulama için yapıldı. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek). Gerçek konuşmayı film sahnelerinde duyarsın.</p></section></div>`;
+  <section><h2>Kaynaklar</h2><p class="k">Japonya bölümündeki videolar belediyelerin, turizm kurumlarının ve yayıncıların kendi YouTube kanallarındadır, ${GOMULU?"YouTube'un kendi oynatıcısıyla oynar":"buradan yalnızca bağlantı verilir"}. Açılış manzarası ve kelime görüntüleri Pixabay: hakemee955, kuma36o, u_lk7g4h70qs, SilenceBoyV_4, TuneZoro, SYG_Anime, Altez. Birkaç görüntü bu uygulama için yapıldı. Yazı tipleri: Klee One ve Hanken Grotesk (SIL OFL). Sesler VOICEVOX ile üretildi, yapay sestir. VOICEVOX:四国めたん (kadın), VOICEVOX:青山龍星 (erkek).</p></section></div>`;
   kok.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{D.ayar[b.dataset.a]=b.dataset.v;kaydet();ayarlar()});
   if($("#tasi"))$("#tasi").onclick=async()=>{const t=location.href.split("#")[0]+"#"+await tasimaKodu();try{await navigator.clipboard.writeText(t);duyur("Bağlantı kopyalandı. Öteki cihazda aç.")}catch(e){$("#kod").value=t;$("#kod").select();duyur("Bağlantı aşağıdaki kutuda, oradan kopyala.")}};
   if($("#yeni"))tasimaKodu().then(k=>{const a=$("#yeni");if(a)a.href=window.YENI_ADRES+"#"+k});
@@ -357,7 +375,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=34","ses/dizin.json?s=34"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=35","ses/dizin.json?s=35"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());

@@ -2,7 +2,29 @@
 
 Kişisel kullanım için Japonca öğrenme uygulaması.
 
-## Film ve dizi sahneleri
+## Japonya bölümündeki videolar
+
+- Fuji Dağı: https://www.youtube.com/watch?v=vrqgjdwwxAY (Fujinomiya Belediyesi)
+- Yakuşima adası: https://www.youtube.com/watch?v=m35BefMKwH8 (Japonya Çevre Bakanlığı)
+- Hokkaido'da kış: https://www.youtube.com/watch?v=yOWfFEsh-vs (Hokkaido Love!)
+- Ise-Shima kıyıları: https://www.youtube.com/watch?v=i0xcqbCZtV8 (Ise-Shima Milli Parkı)
+- Tokyo'nun doğası: https://www.youtube.com/watch?v=0r2ifF1T0Vg (Tokyo Tokyo)
+- Kyoto: https://www.youtube.com/watch?v=FLsncmk6YNQ (Kyoto Turizm Derneği)
+- Mabetler ve tapınaklar: https://www.youtube.com/watch?v=VSzFaspeLc8 (Visit Japan)
+- Ryokan: https://www.youtube.com/watch?v=pptiePyKHjc (Visit Japan)
+- Tapınakta bir gece: https://www.youtube.com/watch?v=7frHrNykIRc (Visit Japan)
+- Tokyo sofrası: https://www.youtube.com/watch?v=mUWnxIJe2vI (Tokyo Tokyo)
+- Tokyo geceleri: https://www.youtube.com/watch?v=0YO8r8tRyfg (Tokyo Tokyo)
+- Ise-Shima gelenekleri: https://www.youtube.com/watch?v=2i0YPt09LH4 (Ise-Shima Milli Parkı)
+- Izumo gezisi: https://www.youtube.com/watch?v=JFejatVnEio (Visit Japan)
+- Mie gezisi: https://www.youtube.com/watch?v=nuybtS2WRps (Visit Japan)
+- Hokkaido: https://www.youtube.com/watch?v=4Yw3VDsTquw (Visit Japan)
+- Tohoku: https://www.youtube.com/watch?v=bRimtN3sfzU (Visit Japan)
+- Kyushu: https://www.youtube.com/watch?v=Rt-ZD3mPzN8 (Visit Japan)
+- Trenle karlı Hokkaido: https://www.youtube.com/watch?v=zxJBjXdNvvA (NHK WORLD-JAPAN)
+- Trenle Akita ve Aomori: https://www.youtube.com/watch?v=KbI1USuCUsI (NHK WORLD-JAPAN)
+
+## Film ve dizi sahneleri (artık uygulamada gösterilmiyor)
 Videolar bu depoda yok. YouTube'un resmî gömülü oynatıcısıyla, sahiplerinin kendi kanalından oynar.
 
 - s01: Itadakimasu (Short film ITADAKIMASU (yapımın kendi kanalı)), 0:35, せーの、いただきます = Hadi hep birlikte: itadakimas! https://www.youtube.com/watch?v=y_WYdrY--zw&t=30s
