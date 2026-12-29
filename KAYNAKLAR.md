@@ -93,6 +93,7 @@ Açılış ve kelime görüntüleri, Pixabay Content License (kısaltıldı, kü
 - ders: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285255/
 - tren-deniz: SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-266890/
 - acilis-fuji (orijinal dosya, değiştirilmedi): SYG_Anime, yapay zekâ üretimi. https://pixabay.com/videos/id-285225/
+- saat: Kmeel_com. https://pixabay.com/videos/analog-clock-wall-clock-clock-face-65735/
 
 Pexels License. Kimlik ve çeken:
 - 14461065: 光曦 刘
