@@ -39,7 +39,7 @@ async function dbBaglan(){
 /* ---------- ses ---------- */
 let AC=null,calan=null;const paket={},cozulmus={};
 function acAc(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=35").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
+const paketAl=g=>paket[g]||(paket[g]=fetch("ses/"+g+".mp3?s=36").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete paket[g];throw e}));
 async function sesHazir(a){const s=SES[a];if(!s)return null;if(cozulmus[a])return cozulmus[a];const b=await paketAl(s[0]);return cozulmus[a]=await acAc().decodeAudioData(b.slice(s[1],s[1]+s[2]));}
 let calNo=0;
 /* kayıtlı sesi olmayan söz: tarayıcının Japonca sesi okur */
@@ -55,7 +55,7 @@ async function cal(a,yavas){
   if(!a)return;const no=++calNo;try{acAc();const y=yavas||D.ayar.hiz==="yavas";if(!SES[a]&&V.soz&&V.soz[a])return await konus(a,y,no);const ad=y&&SES[a+"_y"]?a+"_y":a;const b=await sesHazir(ad);if(!b||no!==calNo)return;
     sus();const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start();calan=s;window.__calinan=ad;}
   catch(e){if(no===calNo)duyur("Ses yüklenemedi. İnternet bağlantını kontrol edip yeniden dokun.");}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-cal]");if(b){e.preventDefault();e.stopPropagation();cal(b.dataset.cal,b.dataset.yavas==="1");}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cal]");if(b){e.preventDefault();e.stopPropagation();cal(b.dataset.cal,b.dataset.yavas==="1");basaSar($("#ic")||kok);}});
 let duyZ=0;function duyur(t){const d=$("#duyuru");d.textContent=t;clearTimeout(duyZ);duyZ=setTimeout(()=>d.textContent="",4200);}
 
 /* ---------- yazım ---------- */
@@ -65,9 +65,11 @@ function hece(h,sinif="",ac){ // [[kana,okunuş],...]
     return `<span>${esc(k)}<span class="o${giz?" gizli":""}" lang="tr">${esc(o)}</span></span>`}).join("")+`</span>`;}
 document.addEventListener("click",e=>{const h=e.target.closest(".hece");if(h&&!e.target.closest("button,a")){h.querySelectorAll(".o.gizli").forEach(x=>x.classList.remove("gizli"))}});
 function cumleHtml(ps,gloss){return `<div class="cumle" style="justify-content:center">`+ps.map(p=>`<div class="p${p.ek?" ek":""}">${hece(p.h,"orta")}${gloss&&p.g?`<span class="g">${esc(p.g)}</span>`:""}</div>`).join("")+`</div>`;}
-const klip=(c,s="")=>c?`<div class="klip ${s}"><video src="klip/${c}.mp4" poster="klip/${c}.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>`:"";
+/* Sahneler bir kez oynar, son karede durur; Dinle deyince baştan başlar. Yalnız çizim klipleri döner. */
+const klip=(c,s="")=>c?`<div class="klip ${s}"><video src="klip/${c}.mp4?s=36" poster="klip/${c}.jpg?s=36" muted ${/^(sayi-|dun$)/.test(c)?"loop ":""}playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>`:"";
 const azHareket=matchMedia("(prefers-reduced-motion:reduce)");
 function videolar(){kok.querySelectorAll("video").forEach(v=>{v.muted=true;if(azHareket.matches||D.ayar.hareket==="yok"){v.removeAttribute("autoplay");v.pause();return}const p=v.play();if(p)p.catch(()=>{})})}
+function basaSar(y){if(azHareket.matches||D.ayar.hareket==="yok")return;y.querySelectorAll(".klip video").forEach(v=>{if(v.ended){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}})}
 const dk=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const yt=(v,s)=>`https://www.youtube.com/watch?v=${v}&t=${s}s`;
 
@@ -171,7 +173,7 @@ sahne(s,o,ic,ay){sahneEkrani(s,o,ic,ay);},
 
 onan(s,o,ic,ay){
   ic.innerHTML=`<h2>Otuz dersten on tanıdık an</h2><p>Videoya dokun, sözü dinle, anlamını hatırla. Bir daha dokununca anlamı görünür.</p><div class="anlar">${["ohayou","itadakimasu","oishii","ittekimasu","tadaima","okaeri","arigatou","daijoubu","issho","oyasumi"].map(w=>{const k=kart("w_"+w);return `<button data-w="${w}" aria-label="Dinle">${klip(k.c,"kisa")}<span></span></button>`}).join("")}</div>`;
-  ic.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const k=kart("w_"+b.dataset.w),y=$("span:last-child",b);cal(k.ses);if(b.dataset.a){y.innerHTML=hece(k.h,"",1)+" "+esc(k.tr)}else{b.dataset.a=1;y.textContent="Ne demekti? Bir daha dokun"}});devam(ay,"Bitirdim");},
+  ic.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const k=kart("w_"+b.dataset.w),y=$("span:last-child",b);cal(k.ses);basaSar(b);if(b.dataset.a){y.innerHTML=hece(k.h,"",1)+" "+esc(k.tr)}else{b.dataset.a=1;y.textContent="Ne demekti? Bir daha dokun"}});devam(ay,"Bitirdim");},
 
 bitti(s,o,ic,ay){
   M.oturumBitir(D,V,o,simdi());kaydet();dbYaz(true);
@@ -375,7 +377,7 @@ function yonlendir(){oynKapat();if(location.hash!=="#ders")$("#duyuru").textCont
   document.body.style.paddingBottom="0";if(h!=="ders")window.scrollTo(0,0);}
 function tamamla(d){const b=M.bosDurum();for(const k in b)if(d[k]===undefined)d[k]=b[k];d.ayar=Object.assign({hiz:"normal",okunus:"azalt",hareket:"var"},d.ayar||{});return d;}
 async function basla(tasinan){
-  try{[V,SES]=await Promise.all(["veri.json?s=35","ses/dizin.json?s=35"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  try{[V,SES]=await Promise.all(["veri.json?s=36","ses/dizin.json?s=36"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch(e){$("#yuk").innerHTML=`Dosyalar yüklenemedi. <button class="dugme ince" id="yen">Yeniden dene</button>`;$("#yen").onclick=()=>location.reload();return}
   if(Array.isArray(V))V=V[0];if(Array.isArray(SES))SES=SES[0];
   D=tamamla(M.birlestir(yerelOku()||{},(tasinan&&tasinan.d)||{})||M.bosDurum());
